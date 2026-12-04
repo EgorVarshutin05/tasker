@@ -1,0 +1,805 @@
+{"Time":"2026-12-04T19:23:21.429503391+03:00","Action":"start","Package":"example.com/tasks/internal/handler"}
+{"Time":"2026-12-04T19:23:21.429646182+03:00","Action":"start","Package":"example.com/tasks/internal/model"}
+{"Time":"2026-12-04T19:23:21.429665001+03:00","Action":"output","Package":"example.com/tasks/internal/model","Output":"?   \texample.com/tasks/internal/model\t[no test files]\n"}
+{"Time":"2026-12-04T19:23:21.429695446+03:00","Action":"skip","Package":"example.com/tasks/internal/model","Elapsed":0}
+{"Time":"2026-12-04T19:23:21.429709359+03:00","Action":"start","Package":"example.com/tasks/internal/repository"}
+{"Time":"2026-12-04T19:23:21.429888109+03:00","Action":"start","Package":"example.com/tasks/internal/service"}
+{"Time":"2026-12-04T19:23:21.429974007+03:00","Action":"start","Package":"example.com/tasks/internal/testutil"}
+{"Time":"2026-12-04T19:23:21.429983529+03:00","Action":"output","Package":"example.com/tasks/internal/testutil","Output":"?   \texample.com/tasks/internal/testutil\t[no test files]\n"}
+{"Time":"2026-12-04T19:23:21.429990955+03:00","Action":"skip","Package":"example.com/tasks/internal/testutil","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.067630931+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU001MinimumTitle"}
+{"Time":"2026-12-04T19:23:22.067682181+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU001MinimumTitle","Output":"=== RUN   TestU001MinimumTitle\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.067796334+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU001MinimumTitle","Output":"--- PASS: TestU001MinimumTitle (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.067808572+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU001MinimumTitle","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.067814591+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU002MaximumTitle"}
+{"Time":"2026-12-04T19:23:22.067818151+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU002MaximumTitle","Output":"=== RUN   TestU002MaximumTitle\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.068056587+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU002MaximumTitle","Output":"--- PASS: TestU002MaximumTitle (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.068081351+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU002MaximumTitle","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.06808508+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU003TrimTitle"}
+{"Time":"2026-12-04T19:23:22.068091135+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU003TrimTitle","Output":"=== RUN   TestU003TrimTitle\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.068177819+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU003TrimTitle","Output":"--- PASS: TestU003TrimTitle (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.068191739+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU003TrimTitle","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.068195861+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU004EmptyTitle"}
+{"Time":"2026-12-04T19:23:22.06819857+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU004EmptyTitle","Output":"=== RUN   TestU004EmptyTitle\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.06820418+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU004EmptyTitle","Output":"--- PASS: TestU004EmptyTitle (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.068207492+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU004EmptyTitle","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.068210839+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU005WhitespaceTitle"}
+{"Time":"2026-12-04T19:23:22.068216982+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU005WhitespaceTitle","Output":"=== RUN   TestU005WhitespaceTitle\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.068303306+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU005WhitespaceTitle","Output":"--- PASS: TestU005WhitespaceTitle (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.06830927+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU005WhitespaceTitle","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.068312927+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU006LongTitle"}
+{"Time":"2026-12-04T19:23:22.068315498+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU006LongTitle","Output":"=== RUN   TestU006LongTitle\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.068320709+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU006LongTitle","Output":"--- PASS: TestU006LongTitle (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.068323983+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU006LongTitle","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.068328585+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU007MaximumDescription"}
+{"Time":"2026-12-04T19:23:22.068331555+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU007MaximumDescription","Output":"=== RUN   TestU007MaximumDescription\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069196649+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU007MaximumDescription","Output":"--- PASS: TestU007MaximumDescription (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069213769+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU007MaximumDescription","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069218501+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU008LongDescription"}
+{"Time":"2026-12-04T19:23:22.069221124+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU008LongDescription","Output":"=== RUN   TestU008LongDescription\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069225155+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU008LongDescription","Output":"--- PASS: TestU008LongDescription (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069228386+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU008LongDescription","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069231295+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU009LeapDate"}
+{"Time":"2026-12-04T19:23:22.069234198+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU009LeapDate","Output":"=== RUN   TestU009LeapDate\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069244036+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU009LeapDate","Output":"--- PASS: TestU009LeapDate (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.06924759+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU009LeapDate","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069250491+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU010ImpossibleDate"}
+{"Time":"2026-12-04T19:23:22.069253207+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU010ImpossibleDate","Output":"=== RUN   TestU010ImpossibleDate\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.06925692+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU010ImpossibleDate","Output":"--- PASS: TestU010ImpossibleDate (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069259591+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU010ImpossibleDate","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069262532+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU011MalformedDate"}
+{"Time":"2026-12-04T19:23:22.069268757+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU011MalformedDate","Output":"=== RUN   TestU011MalformedDate\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069272998+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU011MalformedDate","Output":"--- PASS: TestU011MalformedDate (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069276081+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU011MalformedDate","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069278446+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU012UnknownStatus"}
+{"Time":"2026-12-04T19:23:22.069280954+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU012UnknownStatus","Output":"=== RUN   TestU012UnknownStatus\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069285637+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU012UnknownStatus","Output":"--- PASS: TestU012UnknownStatus (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069288708+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU012UnknownStatus","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069290981+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU013UnknownPriority"}
+{"Time":"2026-12-04T19:23:22.069298336+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU013UnknownPriority","Output":"=== RUN   TestU013UnknownPriority\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069302682+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU013UnknownPriority","Output":"--- PASS: TestU013UnknownPriority (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069336044+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU013UnknownPriority","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069367047+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU014BrokenUTF8"}
+{"Time":"2026-12-04T19:23:22.069372076+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU014BrokenUTF8","Output":"=== RUN   TestU014BrokenUTF8\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069436012+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU014BrokenUTF8","Output":"--- PASS: TestU014BrokenUTF8 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069461817+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU014BrokenUTF8","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069506488+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU015NULTitle"}
+{"Time":"2026-12-04T19:23:22.069512163+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU015NULTitle","Output":"=== RUN   TestU015NULTitle\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069611805+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU015NULTitle","Output":"--- PASS: TestU015NULTitle (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069851264+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU015NULTitle","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069858616+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU016NegativeProject"}
+{"Time":"2026-12-04T19:23:22.069861295+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU016NegativeProject","Output":"=== RUN   TestU016NegativeProject\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069867191+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU016NegativeProject","Output":"--- PASS: TestU016NegativeProject (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.069898303+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU016NegativeProject","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.069963867+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU017NegativeAssignee"}
+{"Time":"2026-12-04T19:23:22.069974005+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU017NegativeAssignee","Output":"=== RUN   TestU017NegativeAssignee\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.070018374+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU017NegativeAssignee","Output":"--- PASS: TestU017NegativeAssignee (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.070034907+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU017NegativeAssignee","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.070044518+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU018TransitionNewNew"}
+{"Time":"2026-12-04T19:23:22.070052758+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU018TransitionNewNew","Output":"=== RUN   TestU018TransitionNewNew\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.070105276+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU018TransitionNewNew","Output":"--- PASS: TestU018TransitionNewNew (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.070150359+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU018TransitionNewNew","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.070154938+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU019TransitionNewInProgress"}
+{"Time":"2026-12-04T19:23:22.070157487+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU019TransitionNewInProgress","Output":"=== RUN   TestU019TransitionNewInProgress\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071071002+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU019TransitionNewInProgress","Output":"--- PASS: TestU019TransitionNewInProgress (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071087664+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU019TransitionNewInProgress","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.071098871+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU020TransitionNewDone"}
+{"Time":"2026-12-04T19:23:22.071102722+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU020TransitionNewDone","Output":"=== RUN   TestU020TransitionNewDone\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071132432+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU020TransitionNewDone","Output":"--- PASS: TestU020TransitionNewDone (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071146091+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU020TransitionNewDone","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.071152642+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU021TransitionNewUnknown"}
+{"Time":"2026-12-04T19:23:22.071158743+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU021TransitionNewUnknown","Output":"=== RUN   TestU021TransitionNewUnknown\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071203196+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU021TransitionNewUnknown","Output":"--- PASS: TestU021TransitionNewUnknown (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.07121422+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU021TransitionNewUnknown","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.071222682+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU022TransitionInProgressNew"}
+{"Time":"2026-12-04T19:23:22.071229092+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU022TransitionInProgressNew","Output":"=== RUN   TestU022TransitionInProgressNew\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071258098+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU022TransitionInProgressNew","Output":"--- PASS: TestU022TransitionInProgressNew (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071263975+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU022TransitionInProgressNew","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.071277635+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU023TransitionInProgressInProgress"}
+{"Time":"2026-12-04T19:23:22.071279641+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU023TransitionInProgressInProgress","Output":"=== RUN   TestU023TransitionInProgressInProgress\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071318785+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU023TransitionInProgressInProgress","Output":"--- PASS: TestU023TransitionInProgressInProgress (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071326224+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU023TransitionInProgressInProgress","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.071343228+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU024TransitionInProgressDone"}
+{"Time":"2026-12-04T19:23:22.071345608+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU024TransitionInProgressDone","Output":"=== RUN   TestU024TransitionInProgressDone\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071379836+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU024TransitionInProgressDone","Output":"--- PASS: TestU024TransitionInProgressDone (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071392245+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU024TransitionInProgressDone","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.07139623+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU025TransitionInProgressUnknown"}
+{"Time":"2026-12-04T19:23:22.071398294+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU025TransitionInProgressUnknown","Output":"=== RUN   TestU025TransitionInProgressUnknown\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071463073+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU025TransitionInProgressUnknown","Output":"--- PASS: TestU025TransitionInProgressUnknown (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071469787+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU025TransitionInProgressUnknown","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.071485618+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU026TransitionDoneNew"}
+{"Time":"2026-12-04T19:23:22.071487937+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU026TransitionDoneNew","Output":"=== RUN   TestU026TransitionDoneNew\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071527215+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU026TransitionDoneNew","Output":"--- PASS: TestU026TransitionDoneNew (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071541754+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU026TransitionDoneNew","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.07154535+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU027TransitionDoneInProgress"}
+{"Time":"2026-12-04T19:23:22.07154766+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU027TransitionDoneInProgress","Output":"=== RUN   TestU027TransitionDoneInProgress\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.0715675+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU027TransitionDoneInProgress","Output":"--- PASS: TestU027TransitionDoneInProgress (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071592791+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU027TransitionDoneInProgress","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.071596124+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU028TransitionDoneDone"}
+{"Time":"2026-12-04T19:23:22.071598731+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU028TransitionDoneDone","Output":"=== RUN   TestU028TransitionDoneDone\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071616012+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU028TransitionDoneDone","Output":"--- PASS: TestU028TransitionDoneDone (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071624846+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU028TransitionDoneDone","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.071637059+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU029TransitionDoneUnknown"}
+{"Time":"2026-12-04T19:23:22.071639169+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU029TransitionDoneUnknown","Output":"=== RUN   TestU029TransitionDoneUnknown\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071673018+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU029TransitionDoneUnknown","Output":"--- PASS: TestU029TransitionDoneUnknown (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071799966+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU029TransitionDoneUnknown","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.07180561+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU030TransitionUnknownNew"}
+{"Time":"2026-12-04T19:23:22.071807047+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU030TransitionUnknownNew","Output":"=== RUN   TestU030TransitionUnknownNew\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071853067+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU030TransitionUnknownNew","Output":"--- PASS: TestU030TransitionUnknownNew (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.071864981+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU030TransitionUnknownNew","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.07260949+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU031TransitionUnknownInProgress"}
+{"Time":"2026-12-04T19:23:22.072645567+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU031TransitionUnknownInProgress","Output":"=== RUN   TestU031TransitionUnknownInProgress\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072654859+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU031TransitionUnknownInProgress","Output":"--- PASS: TestU031TransitionUnknownInProgress (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072658055+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU031TransitionUnknownInProgress","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072661273+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU032TransitionUnknownDone"}
+{"Time":"2026-12-04T19:23:22.07266334+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU032TransitionUnknownDone","Output":"=== RUN   TestU032TransitionUnknownDone\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072666358+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU032TransitionUnknownDone","Output":"--- PASS: TestU032TransitionUnknownDone (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072668658+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU032TransitionUnknownDone","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072670943+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU033TransitionUnknownUnknown"}
+{"Time":"2026-12-04T19:23:22.072672865+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU033TransitionUnknownUnknown","Output":"=== RUN   TestU033TransitionUnknownUnknown\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072675796+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU033TransitionUnknownUnknown","Output":"--- PASS: TestU033TransitionUnknownUnknown (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072678465+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU033TransitionUnknownUnknown","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072682138+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU034BlankTask"}
+{"Time":"2026-12-04T19:23:22.072684643+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU034BlankTask","Output":"=== RUN   TestU034BlankTask\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.07268861+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU034BlankTask","Output":"--- PASS: TestU034BlankTask (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072691218+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU034BlankTask","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072692764+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU035NegativePage"}
+{"Time":"2026-12-04T19:23:22.072694079+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU035NegativePage","Output":"=== RUN   TestU035NegativePage\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072698096+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU035NegativePage","Output":"--- PASS: TestU035NegativePage (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.07270092+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU035NegativePage","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072703567+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU036LargePage"}
+{"Time":"2026-12-04T19:23:22.072705123+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU036LargePage","Output":"=== RUN   TestU036LargePage\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072708356+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU036LargePage","Output":"--- PASS: TestU036LargePage (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072713025+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU036LargePage","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072714471+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU037LargeLimit"}
+{"Time":"2026-12-04T19:23:22.072715673+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU037LargeLimit","Output":"=== RUN   TestU037LargeLimit\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072717503+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU037LargeLimit","Output":"--- PASS: TestU037LargeLimit (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072719045+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU037LargeLimit","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072720247+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU038InjectedSort"}
+{"Time":"2026-12-04T19:23:22.072722027+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU038InjectedSort","Output":"=== RUN   TestU038InjectedSort\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072724147+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU038InjectedSort","Output":"--- PASS: TestU038InjectedSort (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072725559+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU038InjectedSort","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072726833+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU039UpperDirection"}
+{"Time":"2026-12-04T19:23:22.072727943+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU039UpperDirection","Output":"=== RUN   TestU039UpperDirection\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072729704+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU039UpperDirection","Output":"--- PASS: TestU039UpperDirection (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072731156+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU039UpperDirection","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072732392+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU040FilterStatus"}
+{"Time":"2026-12-04T19:23:22.072733487+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU040FilterStatus","Output":"=== RUN   TestU040FilterStatus\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072735199+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU040FilterStatus","Output":"--- PASS: TestU040FilterStatus (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072736606+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU040FilterStatus","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072737848+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU041FilterPriority"}
+{"Time":"2026-12-04T19:23:22.072738951+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU041FilterPriority","Output":"=== RUN   TestU041FilterPriority\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072740657+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU041FilterPriority","Output":"--- PASS: TestU041FilterPriority (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072742103+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU041FilterPriority","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072743629+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU042FilterDate"}
+{"Time":"2026-12-04T19:23:22.072745286+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU042FilterDate","Output":"=== RUN   TestU042FilterDate\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072747774+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU042FilterDate","Output":"--- PASS: TestU042FilterDate (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072749173+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU042FilterDate","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.0727504+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU043ReverseDates"}
+{"Time":"2026-12-04T19:23:22.072752188+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU043ReverseDates","Output":"=== RUN   TestU043ReverseDates\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072755334+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU043ReverseDates","Output":"--- PASS: TestU043ReverseDates (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072757634+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU043ReverseDates","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.07275907+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU044FilterProject"}
+{"Time":"2026-12-04T19:23:22.072760174+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU044FilterProject","Output":"=== RUN   TestU044FilterProject\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072761997+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU044FilterProject","Output":"--- PASS: TestU044FilterProject (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072763398+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU044FilterProject","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072764652+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU045LongQuery"}
+{"Time":"2026-12-04T19:23:22.072765759+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU045LongQuery","Output":"=== RUN   TestU045LongQuery\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072767617+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU045LongQuery","Output":"--- PASS: TestU045LongQuery (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072770901+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU045LongQuery","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072773274+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU046InvalidEmail"}
+{"Time":"2026-12-04T19:23:22.072775709+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU046InvalidEmail","Output":"=== RUN   TestU046InvalidEmail\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072779657+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU046InvalidEmail","Output":"--- PASS: TestU046InvalidEmail (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072782072+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU046InvalidEmail","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072783607+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU047ShortPassword"}
+{"Time":"2026-12-04T19:23:22.072784975+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU047ShortPassword","Output":"=== RUN   TestU047ShortPassword\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072786789+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU047ShortPassword","Output":"--- PASS: TestU047ShortPassword (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072788223+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU047ShortPassword","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072789977+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU048BlankProject"}
+{"Time":"2026-12-04T19:23:22.072791117+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU048BlankProject","Output":"=== RUN   TestU048BlankProject\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072822044+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU048BlankProject","Output":"--- PASS: TestU048BlankProject (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072831232+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU048BlankProject","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072834794+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU049BlankComment"}
+{"Time":"2026-12-04T19:23:22.072837205+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU049BlankComment","Output":"=== RUN   TestU049BlankComment\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072878023+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU049BlankComment","Output":"--- PASS: TestU049BlankComment (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072883027+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU049BlankComment","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072898014+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU050InvalidMemberEmail"}
+{"Time":"2026-12-04T19:23:22.072901687+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU050InvalidMemberEmail","Output":"=== RUN   TestU050InvalidMemberEmail\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072951671+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU050InvalidMemberEmail","Output":"--- PASS: TestU050InvalidMemberEmail (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.072958418+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU050InvalidMemberEmail","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.072969665+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU051BeginFailure"}
+{"Time":"2026-12-04T19:23:22.072972824+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU051BeginFailure","Output":"=== RUN   TestU051BeginFailure\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.073013346+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU051BeginFailure","Output":"--- PASS: TestU051BeginFailure (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.073017683+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU051BeginFailure","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.073030745+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU052StorageRegister"}
+{"Time":"2026-12-04T19:23:22.073033623+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU052StorageRegister","Output":"=== RUN   TestU052StorageRegister\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.091083717+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI001MigrateFields"}
+{"Time":"2026-12-04T19:23:22.091125195+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI001MigrateFields","Output":"=== RUN   TestI001MigrateFields\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.094526164+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI001MigrateFields","Output":"--- PASS: TestI001MigrateFields (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.094553888+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI001MigrateFields","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.094559955+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI002MigrateSequence"}
+{"Time":"2026-12-04T19:23:22.094562492+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI002MigrateSequence","Output":"=== RUN   TestI002MigrateSequence\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.096844582+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI002MigrateSequence","Output":"--- PASS: TestI002MigrateSequence (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.096860151+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI002MigrateSequence","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.096875907+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI003ReopenSchema"}
+{"Time":"2026-12-04T19:23:22.096878168+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI003ReopenSchema","Output":"=== RUN   TestI003ReopenSchema\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.099552853+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI003ReopenSchema","Output":"--- PASS: TestI003ReopenSchema (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.099569677+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI003ReopenSchema","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.099576717+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI004FirstOwner"}
+{"Time":"2026-12-04T19:23:22.099579005+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI004FirstOwner","Output":"=== RUN   TestI004FirstOwner\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.13274093+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI146Register"}
+{"Time":"2026-12-04T19:23:22.132788792+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI146Register","Output":"=== RUN   TestI146Register\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732770112+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU052StorageRegister","Output":"--- PASS: TestU052StorageRegister (0.66s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732790522+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU052StorageRegister","Elapsed":0.66}
+{"Time":"2026-12-04T19:23:22.732805841+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU053StorageLogin"}
+{"Time":"2026-12-04T19:23:22.732809079+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU053StorageLogin","Output":"=== RUN   TestU053StorageLogin\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732812814+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU053StorageLogin","Output":"--- PASS: TestU053StorageLogin (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732815569+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU053StorageLogin","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.732820204+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU054StorageCreateProjectTask"}
+{"Time":"2026-12-04T19:23:22.732822887+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU054StorageCreateProjectTask","Output":"=== RUN   TestU054StorageCreateProjectTask\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732826436+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU054StorageCreateProjectTask","Output":"--- PASS: TestU054StorageCreateProjectTask (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732830307+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU054StorageCreateProjectTask","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.732838882+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU055StorageUpdateTask"}
+{"Time":"2026-12-04T19:23:22.732841473+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU055StorageUpdateTask","Output":"=== RUN   TestU055StorageUpdateTask\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732875145+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU055StorageUpdateTask","Output":"--- PASS: TestU055StorageUpdateTask (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732881496+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU055StorageUpdateTask","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.732888108+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU056StorageGetTask"}
+{"Time":"2026-12-04T19:23:22.732891017+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU056StorageGetTask","Output":"=== RUN   TestU056StorageGetTask\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732931319+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU056StorageGetTask","Output":"--- PASS: TestU056StorageGetTask (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732942607+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU056StorageGetTask","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.73294803+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU057StorageDeleteTask"}
+{"Time":"2026-12-04T19:23:22.73295053+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU057StorageDeleteTask","Output":"=== RUN   TestU057StorageDeleteTask\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732981591+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU057StorageDeleteTask","Output":"--- PASS: TestU057StorageDeleteTask (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.732987149+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU057StorageDeleteTask","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.732997593+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU058StorageListTasks"}
+{"Time":"2026-12-04T19:23:22.733000612+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU058StorageListTasks","Output":"=== RUN   TestU058StorageListTasks\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733037951+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU058StorageListTasks","Output":"--- PASS: TestU058StorageListTasks (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733045305+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU058StorageListTasks","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.733057724+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU059StorageListComments"}
+{"Time":"2026-12-04T19:23:22.733060794+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU059StorageListComments","Output":"=== RUN   TestU059StorageListComments\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733134403+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU059StorageListComments","Output":"--- PASS: TestU059StorageListComments (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733145931+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU059StorageListComments","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.733159651+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU060StorageAddComment"}
+{"Time":"2026-12-04T19:23:22.733162607+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU060StorageAddComment","Output":"=== RUN   TestU060StorageAddComment\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733192571+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU060StorageAddComment","Output":"--- PASS: TestU060StorageAddComment (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733204164+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU060StorageAddComment","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.733215376+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU061StorageAddMember"}
+{"Time":"2026-12-04T19:23:22.733218265+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU061StorageAddMember","Output":"=== RUN   TestU061StorageAddMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733253539+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU061StorageAddMember","Output":"--- PASS: TestU061StorageAddMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733263671+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU061StorageAddMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.733275236+03:00","Action":"run","Package":"example.com/tasks/internal/service","Test":"TestU062StorageRemoveMember"}
+{"Time":"2026-12-04T19:23:22.733278082+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU062StorageRemoveMember","Output":"=== RUN   TestU062StorageRemoveMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733308561+03:00","Action":"output","Package":"example.com/tasks/internal/service","Test":"TestU062StorageRemoveMember","Output":"--- PASS: TestU062StorageRemoveMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.733315516+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Test":"TestU062StorageRemoveMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:22.733336743+03:00","Action":"output","Package":"example.com/tasks/internal/service","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.734946829+03:00","Action":"output","Package":"example.com/tasks/internal/service","Output":"coverage: 17.2% of statements in ./internal/service, ./internal/repository, ./internal/handler\n"}
+{"Time":"2026-12-04T19:23:22.775178588+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI004FirstOwner","Output":"--- PASS: TestI004FirstOwner (0.68s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.775198371+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI004FirstOwner","Elapsed":0.68}
+{"Time":"2026-12-04T19:23:22.775203573+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI005SecondOwner"}
+{"Time":"2026-12-04T19:23:22.775205515+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI005SecondOwner","Output":"=== RUN   TestI005SecondOwner\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.827338385+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI146Register","Output":"--- PASS: TestI146Register (0.69s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:22.827357807+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI146Register","Elapsed":0.69}
+{"Time":"2026-12-04T19:23:22.827364022+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI147DuplicateEmail"}
+{"Time":"2026-12-04T19:23:22.82736596+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI147DuplicateEmail","Output":"=== RUN   TestI147DuplicateEmail\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.388699445+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI005SecondOwner","Output":"--- PASS: TestI005SecondOwner (0.61s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.388721962+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI005SecondOwner","Elapsed":0.61}
+{"Time":"2026-12-04T19:23:23.388727875+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI006Rollback"}
+{"Time":"2026-12-04T19:23:23.388730186+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI006Rollback","Output":"=== RUN   TestI006Rollback\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.390139671+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI006Rollback","Output":"--- PASS: TestI006Rollback (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.390150477+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI006Rollback","Elapsed":0}
+{"Time":"2026-12-04T19:23:23.390153803+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI007ForeignKey"}
+{"Time":"2026-12-04T19:23:23.390155453+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI007ForeignKey","Output":"=== RUN   TestI007ForeignKey\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.391324994+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI007ForeignKey","Output":"--- PASS: TestI007ForeignKey (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.391338795+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI007ForeignKey","Elapsed":0}
+{"Time":"2026-12-04T19:23:23.391360019+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI008ForeignKeysEnabled"}
+{"Time":"2026-12-04T19:23:23.391368688+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI008ForeignKeysEnabled","Output":"=== RUN   TestI008ForeignKeysEnabled\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.39235885+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI008ForeignKeysEnabled","Output":"--- PASS: TestI008ForeignKeysEnabled (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.392373577+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI008ForeignKeysEnabled","Elapsed":0}
+{"Time":"2026-12-04T19:23:23.392378545+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI009ClosedTransaction"}
+{"Time":"2026-12-04T19:23:23.392380941+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI009ClosedTransaction","Output":"=== RUN   TestI009ClosedTransaction\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.393417791+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI009ClosedTransaction","Output":"--- PASS: TestI009ClosedTransaction (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.393435895+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI009ClosedTransaction","Elapsed":0}
+{"Time":"2026-12-04T19:23:23.393442075+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI010FutureSchema"}
+{"Time":"2026-12-04T19:23:23.393444287+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI010FutureSchema","Output":"=== RUN   TestI010FutureSchema\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.394124495+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI010FutureSchema","Output":"--- PASS: TestI010FutureSchema (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.394131137+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI010FutureSchema","Elapsed":0}
+{"Time":"2026-12-04T19:23:23.394146187+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI011ConcurrentIDs"}
+{"Time":"2026-12-04T19:23:23.394149477+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI011ConcurrentIDs","Output":"=== RUN   TestI011ConcurrentIDs\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.396705218+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI011ConcurrentIDs","Output":"--- PASS: TestI011ConcurrentIDs (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.396718376+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI011ConcurrentIDs","Elapsed":0}
+{"Time":"2026-12-04T19:23:23.396721546+03:00","Action":"run","Package":"example.com/tasks/internal/repository","Test":"TestI012RemovalRollback"}
+{"Time":"2026-12-04T19:23:23.39672507+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI012RemovalRollback","Output":"=== RUN   TestI012RemovalRollback\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.398293472+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Test":"TestI012RemovalRollback","Output":"--- PASS: TestI012RemovalRollback (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.398304396+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Test":"TestI012RemovalRollback","Elapsed":0}
+{"Time":"2026-12-04T19:23:23.398322935+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.399864364+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Output":"coverage: 20.3% of statements in ./internal/service, ./internal/repository, ./internal/handler\n"}
+{"Time":"2026-12-04T19:23:23.447423295+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI147DuplicateEmail","Output":"--- PASS: TestI147DuplicateEmail (0.62s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.447444651+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI147DuplicateEmail","Elapsed":0.62}
+{"Time":"2026-12-04T19:23:23.447449356+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI148Login"}
+{"Time":"2026-12-04T19:23:23.447450987+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI148Login","Output":"=== RUN   TestI148Login\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.459901379+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI148Login","Output":"--- PASS: TestI148Login (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.459921536+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI148Login","Elapsed":0.01}
+{"Time":"2026-12-04T19:23:23.45992613+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI149WrongPassword"}
+{"Time":"2026-12-04T19:23:23.459932753+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI149WrongPassword","Output":"=== RUN   TestI149WrongPassword\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.471649369+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI149WrongPassword","Output":"--- PASS: TestI149WrongPassword (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.471671397+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI149WrongPassword","Elapsed":0.01}
+{"Time":"2026-12-04T19:23:23.471692832+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI150UnknownAccount"}
+{"Time":"2026-12-04T19:23:23.471694398+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI150UnknownAccount","Output":"=== RUN   TestI150UnknownAccount\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:23.738655761+03:00","Action":"output","Package":"example.com/tasks/internal/service","Output":"ok  \texample.com/tasks/internal/service\t2.309s\tcoverage: 17.2% of statements in ./internal/service, ./internal/repository, ./internal/handler\n"}
+{"Time":"2026-12-04T19:23:23.738684558+03:00","Action":"pass","Package":"example.com/tasks/internal/service","Elapsed":2.309}
+{"Time":"2026-12-04T19:23:24.085392047+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI150UnknownAccount","Output":"--- PASS: TestI150UnknownAccount (0.61s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.085431338+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI150UnknownAccount","Elapsed":0.61}
+{"Time":"2026-12-04T19:23:24.085436822+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI151Me"}
+{"Time":"2026-12-04T19:23:24.085439369+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI151Me","Output":"=== RUN   TestI151Me\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.087050118+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI151Me","Output":"--- PASS: TestI151Me (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.08706453+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI151Me","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.087069717+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI152NoSession"}
+{"Time":"2026-12-04T19:23:24.087072272+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI152NoSession","Output":"=== RUN   TestI152NoSession\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.088481281+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI152NoSession","Output":"--- PASS: TestI152NoSession (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.088490047+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI152NoSession","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.088492772+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI153ExpiredSession"}
+{"Time":"2026-12-04T19:23:24.088494199+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI153ExpiredSession","Output":"=== RUN   TestI153ExpiredSession\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.089960013+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI153ExpiredSession","Output":"--- PASS: TestI153ExpiredSession (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.089963133+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI153ExpiredSession","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.089964852+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI154Logout"}
+{"Time":"2026-12-04T19:23:24.089966117+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI154Logout","Output":"=== RUN   TestI154Logout\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.091581459+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI154Logout","Output":"--- PASS: TestI154Logout (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.091611485+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI154Logout","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.091627943+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI155RevokedSession"}
+{"Time":"2026-12-04T19:23:24.091630035+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI155RevokedSession","Output":"=== RUN   TestI155RevokedSession\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.093165922+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI155RevokedSession","Output":"--- PASS: TestI155RevokedSession (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.093178854+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI155RevokedSession","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.093187078+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI156SecureCookie"}
+{"Time":"2026-12-04T19:23:24.093190582+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI156SecureCookie","Output":"=== RUN   TestI156SecureCookie\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.105610976+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI156SecureCookie","Output":"--- PASS: TestI156SecureCookie (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.105619021+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI156SecureCookie","Elapsed":0.01}
+{"Time":"2026-12-04T19:23:24.105634683+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI175EmptyComments"}
+{"Time":"2026-12-04T19:23:24.105637001+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI175EmptyComments","Output":"=== RUN   TestI175EmptyComments\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.107326204+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI175EmptyComments","Output":"--- PASS: TestI175EmptyComments (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.107337706+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI175EmptyComments","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.10735289+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI176AddComment"}
+{"Time":"2026-12-04T19:23:24.107363122+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI176AddComment","Output":"=== RUN   TestI176AddComment\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.109639512+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI176AddComment","Output":"--- PASS: TestI176AddComment (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.109656162+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI176AddComment","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.109664384+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI177ReadComment"}
+{"Time":"2026-12-04T19:23:24.109666134+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI177ReadComment","Output":"=== RUN   TestI177ReadComment\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.111630093+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI177ReadComment","Output":"--- PASS: TestI177ReadComment (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.111643427+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI177ReadComment","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.111657358+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI178ForeignPrivateCommentGET"}
+{"Time":"2026-12-04T19:23:24.111659045+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI178ForeignPrivateCommentGET","Output":"=== RUN   TestI178ForeignPrivateCommentGET\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.113512478+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI178ForeignPrivateCommentGET","Output":"--- PASS: TestI178ForeignPrivateCommentGET (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.113521314+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI178ForeignPrivateCommentGET","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.113532394+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI179ForeignPrivateCommentPOST"}
+{"Time":"2026-12-04T19:23:24.113534187+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI179ForeignPrivateCommentPOST","Output":"=== RUN   TestI179ForeignPrivateCommentPOST\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.115136922+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI179ForeignPrivateCommentPOST","Output":"--- PASS: TestI179ForeignPrivateCommentPOST (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.115143259+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI179ForeignPrivateCommentPOST","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.115154723+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI180ForeignSharedCommentGET"}
+{"Time":"2026-12-04T19:23:24.115156416+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI180ForeignSharedCommentGET","Output":"=== RUN   TestI180ForeignSharedCommentGET\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.116920099+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI180ForeignSharedCommentGET","Output":"--- PASS: TestI180ForeignSharedCommentGET (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.116923055+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI180ForeignSharedCommentGET","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.116925064+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI181ForeignSharedCommentPOST"}
+{"Time":"2026-12-04T19:23:24.116926292+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI181ForeignSharedCommentPOST","Output":"=== RUN   TestI181ForeignSharedCommentPOST\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.118671502+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI181ForeignSharedCommentPOST","Output":"--- PASS: TestI181ForeignSharedCommentPOST (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.118681963+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI181ForeignSharedCommentPOST","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.118691352+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI182RemovedCommentGET"}
+{"Time":"2026-12-04T19:23:24.118693062+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI182RemovedCommentGET","Output":"=== RUN   TestI182RemovedCommentGET\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.120483072+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI182RemovedCommentGET","Output":"--- PASS: TestI182RemovedCommentGET (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.120487511+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI182RemovedCommentGET","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.120489411+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI183RemovedCommentPOST"}
+{"Time":"2026-12-04T19:23:24.120490888+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI183RemovedCommentPOST","Output":"=== RUN   TestI183RemovedCommentPOST\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.122340794+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI183RemovedCommentPOST","Output":"--- PASS: TestI183RemovedCommentPOST (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.122343946+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI183RemovedCommentPOST","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.122345773+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI184CascadeComments"}
+{"Time":"2026-12-04T19:23:24.122347123+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI184CascadeComments","Output":"=== RUN   TestI184CascadeComments\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.124176036+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI184CascadeComments","Output":"--- PASS: TestI184CascadeComments (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.124183394+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI184CascadeComments","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.124186242+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI157EmptyProjects"}
+{"Time":"2026-12-04T19:23:24.124187643+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI157EmptyProjects","Output":"=== RUN   TestI157EmptyProjects\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.125684322+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI157EmptyProjects","Output":"--- PASS: TestI157EmptyProjects (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.125694751+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI157EmptyProjects","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.125701316+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI158CreateProject"}
+{"Time":"2026-12-04T19:23:24.125703779+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI158CreateProject","Output":"=== RUN   TestI158CreateProject\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.127384146+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI158CreateProject","Output":"--- PASS: TestI158CreateProject (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.127399801+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI158CreateProject","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.127403936+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI159OwnProjects"}
+{"Time":"2026-12-04T19:23:24.127406045+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI159OwnProjects","Output":"=== RUN   TestI159OwnProjects\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.129240112+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI159OwnProjects","Output":"--- PASS: TestI159OwnProjects (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.129261015+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI159OwnProjects","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.129264156+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI160ForeignProjects"}
+{"Time":"2026-12-04T19:23:24.129265812+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI160ForeignProjects","Output":"=== RUN   TestI160ForeignProjects\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.131033529+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI160ForeignProjects","Output":"--- PASS: TestI160ForeignProjects (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.131040419+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI160ForeignProjects","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.131055624+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI161BlankProject"}
+{"Time":"2026-12-04T19:23:24.131058716+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI161BlankProject","Output":"=== RUN   TestI161BlankProject\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.132578049+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI161BlankProject","Output":"--- PASS: TestI161BlankProject (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.132589203+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI161BlankProject","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.132601893+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI162ReadMembers"}
+{"Time":"2026-12-04T19:23:24.132603897+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI162ReadMembers","Output":"=== RUN   TestI162ReadMembers\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.134389461+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI162ReadMembers","Output":"--- PASS: TestI162ReadMembers (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.134398484+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI162ReadMembers","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.134403028+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI163ForeignMembers"}
+{"Time":"2026-12-04T19:23:24.134406356+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI163ForeignMembers","Output":"=== RUN   TestI163ForeignMembers\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.135935912+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI163ForeignMembers","Output":"--- PASS: TestI163ForeignMembers (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.135943087+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI163ForeignMembers","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.135956816+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI164AddMember"}
+{"Time":"2026-12-04T19:23:24.135959113+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI164AddMember","Output":"=== RUN   TestI164AddMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.137638559+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI164AddMember","Output":"--- PASS: TestI164AddMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.137645896+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI164AddMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.137659954+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI165AddExistingMember"}
+{"Time":"2026-12-04T19:23:24.137662342+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI165AddExistingMember","Output":"=== RUN   TestI165AddExistingMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.139270837+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI165AddExistingMember","Output":"--- PASS: TestI165AddExistingMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.139275846+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI165AddExistingMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.139278411+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI166MemberCannotAdd"}
+{"Time":"2026-12-04T19:23:24.139280403+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI166MemberCannotAdd","Output":"=== RUN   TestI166MemberCannotAdd\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.140831554+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI166MemberCannotAdd","Output":"--- PASS: TestI166MemberCannotAdd (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.140836404+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI166MemberCannotAdd","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.140839351+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI167MissingEmail"}
+{"Time":"2026-12-04T19:23:24.140841195+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI167MissingEmail","Output":"=== RUN   TestI167MissingEmail\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.142518568+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI167MissingEmail","Output":"--- PASS: TestI167MissingEmail (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.142542566+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI167MissingEmail","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.142546228+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI168DeleteOwner"}
+{"Time":"2026-12-04T19:23:24.142547782+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI168DeleteOwner","Output":"=== RUN   TestI168DeleteOwner\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.14412852+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI168DeleteOwner","Output":"--- PASS: TestI168DeleteOwner (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.144134799+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI168DeleteOwner","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.144147846+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI169DeleteMissingMember"}
+{"Time":"2026-12-04T19:23:24.144149586+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI169DeleteMissingMember","Output":"=== RUN   TestI169DeleteMissingMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.146322302+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI169DeleteMissingMember","Output":"--- PASS: TestI169DeleteMissingMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.14633482+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI169DeleteMissingMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.146338989+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI170MemberCannotDelete"}
+{"Time":"2026-12-04T19:23:24.146340961+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI170MemberCannotDelete","Output":"=== RUN   TestI170MemberCannotDelete\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.147907089+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI170MemberCannotDelete","Output":"--- PASS: TestI170MemberCannotDelete (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.147920025+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI170MemberCannotDelete","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.147932293+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI171DeleteMember"}
+{"Time":"2026-12-04T19:23:24.147935289+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI171DeleteMember","Output":"=== RUN   TestI171DeleteMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.149658232+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI171DeleteMember","Output":"--- PASS: TestI171DeleteMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.149671615+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI171DeleteMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.14968113+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI185LeadingZero"}
+{"Time":"2026-12-04T19:23:24.149682964+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI185LeadingZero","Output":"=== RUN   TestI185LeadingZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.150983142+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI185LeadingZero","Output":"--- PASS: TestI185LeadingZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.150991434+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI185LeadingZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.151002997+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI186NegativeID"}
+{"Time":"2026-12-04T19:23:24.151005847+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI186NegativeID","Output":"=== RUN   TestI186NegativeID\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.15236847+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI186NegativeID","Output":"--- PASS: TestI186NegativeID (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.152374971+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI186NegativeID","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.152390976+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI187OverflowID"}
+{"Time":"2026-12-04T19:23:24.152392552+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI187OverflowID","Output":"=== RUN   TestI187OverflowID\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.153765618+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI187OverflowID","Output":"--- PASS: TestI187OverflowID (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.153772604+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI187OverflowID","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.153785452+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI188CommentZero"}
+{"Time":"2026-12-04T19:23:24.153787381+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI188CommentZero","Output":"=== RUN   TestI188CommentZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.155142897+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI188CommentZero","Output":"--- PASS: TestI188CommentZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.155154773+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI188CommentZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.155165289+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI189ProjectZero"}
+{"Time":"2026-12-04T19:23:24.155167167+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI189ProjectZero","Output":"=== RUN   TestI189ProjectZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.156513315+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI189ProjectZero","Output":"--- PASS: TestI189ProjectZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.156518226+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI189ProjectZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.15651982+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI190DeleteZero"}
+{"Time":"2026-12-04T19:23:24.156520962+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI190DeleteZero","Output":"=== RUN   TestI190DeleteZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.157827714+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI190DeleteZero","Output":"--- PASS: TestI190DeleteZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.157839421+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI190DeleteZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.15785269+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI191UpdateZero"}
+{"Time":"2026-12-04T19:23:24.157855376+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI191UpdateZero","Output":"=== RUN   TestI191UpdateZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.159263751+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI191UpdateZero","Output":"--- PASS: TestI191UpdateZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.159272355+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI191UpdateZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.159275874+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI192AddMemberZero"}
+{"Time":"2026-12-04T19:23:24.15927851+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI192AddMemberZero","Output":"=== RUN   TestI192AddMemberZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.161228741+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI192AddMemberZero","Output":"--- PASS: TestI192AddMemberZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.161248091+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI192AddMemberZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.161251495+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI193RemoveProjectZero"}
+{"Time":"2026-12-04T19:23:24.161253153+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI193RemoveProjectZero","Output":"=== RUN   TestI193RemoveProjectZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.162943324+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI193RemoveProjectZero","Output":"--- PASS: TestI193RemoveProjectZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.162947333+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI193RemoveProjectZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.162949775+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI194RemoveMemberZero"}
+{"Time":"2026-12-04T19:23:24.162953219+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI194RemoveMemberZero","Output":"=== RUN   TestI194RemoveMemberZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.164575115+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI194RemoveMemberZero","Output":"--- PASS: TestI194RemoveMemberZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.164585306+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI194RemoveMemberZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.164602839+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI195CommentPostZero"}
+{"Time":"2026-12-04T19:23:24.164604609+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI195CommentPostZero","Output":"=== RUN   TestI195CommentPostZero\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.166036796+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI195CommentPostZero","Output":"--- PASS: TestI195CommentPostZero (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.166043607+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI195CommentPostZero","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.166055966+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI196UnknownField0"}
+{"Time":"2026-12-04T19:23:24.166057368+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI196UnknownField0","Output":"=== RUN   TestI196UnknownField0\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.167510352+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI196UnknownField0","Output":"--- PASS: TestI196UnknownField0 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.167522764+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI196UnknownField0","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.167527101+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI197UnknownField1"}
+{"Time":"2026-12-04T19:23:24.167529692+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI197UnknownField1","Output":"=== RUN   TestI197UnknownField1\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.16902211+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI197UnknownField1","Output":"--- PASS: TestI197UnknownField1 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.169025145+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI197UnknownField1","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.169027926+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI198UnknownField2"}
+{"Time":"2026-12-04T19:23:24.169030018+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI198UnknownField2","Output":"=== RUN   TestI198UnknownField2\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.170530019+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI198UnknownField2","Output":"--- PASS: TestI198UnknownField2 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.170534691+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI198UnknownField2","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.170537285+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI199UnknownField3"}
+{"Time":"2026-12-04T19:23:24.170539345+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI199UnknownField3","Output":"=== RUN   TestI199UnknownField3\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.17210305+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI199UnknownField3","Output":"--- PASS: TestI199UnknownField3 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.172107182+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI199UnknownField3","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.172109734+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI200UnknownField4"}
+{"Time":"2026-12-04T19:23:24.17211179+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI200UnknownField4","Output":"=== RUN   TestI200UnknownField4\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.173629699+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI200UnknownField4","Output":"--- PASS: TestI200UnknownField4 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.173635933+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI200UnknownField4","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.173640741+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI201UnknownField5"}
+{"Time":"2026-12-04T19:23:24.173644473+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI201UnknownField5","Output":"=== RUN   TestI201UnknownField5\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.175439387+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI201UnknownField5","Output":"--- PASS: TestI201UnknownField5 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.175457721+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI201UnknownField5","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.175464402+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI202Asset0"}
+{"Time":"2026-12-04T19:23:24.175477931+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI202Asset0","Output":"=== RUN   TestI202Asset0\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.176824825+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI202Asset0","Output":"--- PASS: TestI202Asset0 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.176840758+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI202Asset0","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.176846575+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI203Asset1"}
+{"Time":"2026-12-04T19:23:24.176849319+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI203Asset1","Output":"=== RUN   TestI203Asset1\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.17814011+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI203Asset1","Output":"--- PASS: TestI203Asset1 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.178153458+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI203Asset1","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.17815861+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI204Asset2"}
+{"Time":"2026-12-04T19:23:24.178160563+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI204Asset2","Output":"=== RUN   TestI204Asset2\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.179453609+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI204Asset2","Output":"--- PASS: TestI204Asset2 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.179466027+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI204Asset2","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.179484855+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI205ExtraField"}
+{"Time":"2026-12-04T19:23:24.179488408+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI205ExtraField","Output":"=== RUN   TestI205ExtraField\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.181026135+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI205ExtraField","Output":"--- PASS: TestI205ExtraField (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.181046653+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI205ExtraField","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.181050785+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI206Null"}
+{"Time":"2026-12-04T19:23:24.18105234+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI206Null","Output":"=== RUN   TestI206Null\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.18263782+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI206Null","Output":"--- PASS: TestI206Null (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.18264423+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI206Null","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.182658786+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI207BadUTF8"}
+{"Time":"2026-12-04T19:23:24.182660501+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI207BadUTF8","Output":"=== RUN   TestI207BadUTF8\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.184165197+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI207BadUTF8","Output":"--- PASS: TestI207BadUTF8 (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.184172023+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI207BadUTF8","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.184191872+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI208NumberTitle"}
+{"Time":"2026-12-04T19:23:24.184193639+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI208NumberTitle","Output":"=== RUN   TestI208NumberTitle\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.185574752+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI208NumberTitle","Output":"--- PASS: TestI208NumberTitle (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.18558272+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI208NumberTitle","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.185600991+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI209SecondValue"}
+{"Time":"2026-12-04T19:23:24.185602763+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI209SecondValue","Output":"=== RUN   TestI209SecondValue\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.187006691+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI209SecondValue","Output":"--- PASS: TestI209SecondValue (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.187013133+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI209SecondValue","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.187015317+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI210TextPlain"}
+{"Time":"2026-12-04T19:23:24.187022342+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI210TextPlain","Output":"=== RUN   TestI210TextPlain\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.188320214+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI210TextPlain","Output":"--- PASS: TestI210TextPlain (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.188326968+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI210TextPlain","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.188341676+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI211MissingCSRF"}
+{"Time":"2026-12-04T19:23:24.188343485+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI211MissingCSRF","Output":"=== RUN   TestI211MissingCSRF\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.189566682+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI211MissingCSRF","Output":"--- PASS: TestI211MissingCSRF (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.189574503+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI211MissingCSRF","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.189592614+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI212ForeignOrigin"}
+{"Time":"2026-12-04T19:23:24.189594263+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI212ForeignOrigin","Output":"=== RUN   TestI212ForeignOrigin\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.190799917+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI212ForeignOrigin","Output":"--- PASS: TestI212ForeignOrigin (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.190812434+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI212ForeignOrigin","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.190827497+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI213Oversized"}
+{"Time":"2026-12-04T19:23:24.190829333+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI213Oversized","Output":"=== RUN   TestI213Oversized\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.19233354+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI213Oversized","Output":"--- PASS: TestI213Oversized (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.192343447+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI213Oversized","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.192345722+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI214StorageListTasks"}
+{"Time":"2026-12-04T19:23:24.192347171+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI214StorageListTasks","Output":"=== RUN   TestI214StorageListTasks\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.193786945+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI214StorageListTasks","Output":"2026/12/04 19:23:24 request failed: no such table: tasks\n"}
+{"Time":"2026-12-04T19:23:24.194002052+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI214StorageListTasks","Output":"--- PASS: TestI214StorageListTasks (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.194013454+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI214StorageListTasks","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.19403262+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI215StorageProjects"}
+{"Time":"2026-12-04T19:23:24.194034665+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI215StorageProjects","Output":"=== RUN   TestI215StorageProjects\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.195297192+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI215StorageProjects","Output":"2026/12/04 19:23:24 request failed: no such table: projects\n"}
+{"Time":"2026-12-04T19:23:24.195517218+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI215StorageProjects","Output":"--- PASS: TestI215StorageProjects (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.195531053+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI215StorageProjects","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.195559038+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI216StorageLogout"}
+{"Time":"2026-12-04T19:23:24.195568876+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI216StorageLogout","Output":"=== RUN   TestI216StorageLogout\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.196718434+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI216StorageLogout","Output":"2026/12/04 19:23:24 request failed: sql: database is closed\n"}
+{"Time":"2026-12-04T19:23:24.196826049+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI216StorageLogout","Output":"--- PASS: TestI216StorageLogout (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.196831832+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI216StorageLogout","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.196848096+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI217StorageMe"}
+{"Time":"2026-12-04T19:23:24.196851192+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI217StorageMe","Output":"=== RUN   TestI217StorageMe\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.197989516+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI217StorageMe","Output":"2026/12/04 19:23:24 request failed: sql: database is closed\n"}
+{"Time":"2026-12-04T19:23:24.198099777+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI217StorageMe","Output":"--- PASS: TestI217StorageMe (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.198106329+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI217StorageMe","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.198125484+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestS031SQLInjection"}
+{"Time":"2026-12-04T19:23:24.198128034+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestS031SQLInjection","Output":"=== RUN   TestS031SQLInjection\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.200473313+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestS031SQLInjection","Output":"--- PASS: TestS031SQLInjection (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.200499876+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestS031SQLInjection","Elapsed":0}
+{"Time":"2026-12-04T19:23:24.200505146+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestS032PasswordHash"}
+{"Time":"2026-12-04T19:23:24.200511923+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestS032PasswordHash","Output":"=== RUN   TestS032PasswordHash\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:24.403495582+03:00","Action":"output","Package":"example.com/tasks/internal/repository","Output":"ok  \texample.com/tasks/internal/repository\t2.974s\tcoverage: 20.3% of statements in ./internal/service, ./internal/repository, ./internal/handler\n"}
+{"Time":"2026-12-04T19:23:24.403514927+03:00","Action":"pass","Package":"example.com/tasks/internal/repository","Elapsed":2.974}
+{"Time":"2026-12-04T19:23:25.415741824+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestS032PasswordHash","Output":"--- PASS: TestS032PasswordHash (1.22s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.415781285+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestS032PasswordHash","Elapsed":1.22}
+{"Time":"2026-12-04T19:23:25.415785709+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestS033SessionHash"}
+{"Time":"2026-12-04T19:23:25.41578745+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestS033SessionHash","Output":"=== RUN   TestS033SessionHash\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.42794872+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestS033SessionHash","Output":"--- PASS: TestS033SessionHash (0.01s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.427968505+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestS033SessionHash","Elapsed":0.01}
+{"Time":"2026-12-04T19:23:25.427972947+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI100CreatePersonal"}
+{"Time":"2026-12-04T19:23:25.427974729+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI100CreatePersonal","Output":"=== RUN   TestI100CreatePersonal\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.429945383+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI100CreatePersonal","Output":"--- PASS: TestI100CreatePersonal (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.429963377+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI100CreatePersonal","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.429967125+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI101GetPersonal"}
+{"Time":"2026-12-04T19:23:25.429968723+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI101GetPersonal","Output":"=== RUN   TestI101GetPersonal\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.431687989+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI101GetPersonal","Output":"--- PASS: TestI101GetPersonal (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.431704931+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI101GetPersonal","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.431710347+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI102ForeignGET"}
+{"Time":"2026-12-04T19:23:25.43171217+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI102ForeignGET","Output":"=== RUN   TestI102ForeignGET\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.433503606+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI102ForeignGET","Output":"--- PASS: TestI102ForeignGET (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.433513744+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI102ForeignGET","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.433517317+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI103ForeignPUT"}
+{"Time":"2026-12-04T19:23:25.433519078+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI103ForeignPUT","Output":"=== RUN   TestI103ForeignPUT\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.435303775+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI103ForeignPUT","Output":"--- PASS: TestI103ForeignPUT (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.435311549+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI103ForeignPUT","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.435325445+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI104ForeignDELETE"}
+{"Time":"2026-12-04T19:23:25.43532709+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI104ForeignDELETE","Output":"=== RUN   TestI104ForeignDELETE\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.436984979+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI104ForeignDELETE","Output":"--- PASS: TestI104ForeignDELETE (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.437002354+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI104ForeignDELETE","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.437018512+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI105EmptyList"}
+{"Time":"2026-12-04T19:23:25.43702006+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI105EmptyList","Output":"=== RUN   TestI105EmptyList\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.438808858+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI105EmptyList","Output":"--- PASS: TestI105EmptyList (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.438812381+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI105EmptyList","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.438814639+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI106PrivateListIsolation"}
+{"Time":"2026-12-04T19:23:25.438815985+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI106PrivateListIsolation","Output":"=== RUN   TestI106PrivateListIsolation\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.440528929+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI106PrivateListIsolation","Output":"--- PASS: TestI106PrivateListIsolation (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.440532489+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI106PrivateListIsolation","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.440534476+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI107UpdateInProgress"}
+{"Time":"2026-12-04T19:23:25.440536998+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI107UpdateInProgress","Output":"=== RUN   TestI107UpdateInProgress\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.442773524+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI107UpdateInProgress","Output":"--- PASS: TestI107UpdateInProgress (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.442781575+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI107UpdateInProgress","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.442793372+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI108UpdateDone"}
+{"Time":"2026-12-04T19:23:25.442795357+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI108UpdateDone","Output":"=== RUN   TestI108UpdateDone\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.444710889+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI108UpdateDone","Output":"--- PASS: TestI108UpdateDone (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.444719391+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI108UpdateDone","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.444734872+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI109UpdateNew"}
+{"Time":"2026-12-04T19:23:25.444736409+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI109UpdateNew","Output":"=== RUN   TestI109UpdateNew\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.446480443+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI109UpdateNew","Output":"--- PASS: TestI109UpdateNew (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.446494396+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI109UpdateNew","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.446505453+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI110ReopenDone"}
+{"Time":"2026-12-04T19:23:25.446507208+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI110ReopenDone","Output":"=== RUN   TestI110ReopenDone\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.448284794+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI110ReopenDone","Output":"--- PASS: TestI110ReopenDone (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.448288025+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI110ReopenDone","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.448289699+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI111DeletePersonal"}
+{"Time":"2026-12-04T19:23:25.44829117+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI111DeletePersonal","Output":"=== RUN   TestI111DeletePersonal\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.449948905+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI111DeletePersonal","Output":"--- PASS: TestI111DeletePersonal (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.44995177+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI111DeletePersonal","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.449953752+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI112MissingGet"}
+{"Time":"2026-12-04T19:23:25.44995494+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI112MissingGet","Output":"=== RUN   TestI112MissingGet\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.451502334+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI112MissingGet","Output":"--- PASS: TestI112MissingGet (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.451516653+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI112MissingGet","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.451530652+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI113MissingDelete"}
+{"Time":"2026-12-04T19:23:25.451533485+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI113MissingDelete","Output":"=== RUN   TestI113MissingDelete\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.453033238+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI113MissingDelete","Output":"--- PASS: TestI113MissingDelete (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.453046261+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI113MissingDelete","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.453059414+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI114AssigneeSelf"}
+{"Time":"2026-12-04T19:23:25.453062384+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI114AssigneeSelf","Output":"=== RUN   TestI114AssigneeSelf\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.454775087+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI114AssigneeSelf","Output":"--- PASS: TestI114AssigneeSelf (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.454778271+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI114AssigneeSelf","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.454780377+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI115AssigneeStranger"}
+{"Time":"2026-12-04T19:23:25.454781744+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI115AssigneeStranger","Output":"=== RUN   TestI115AssigneeStranger\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.456321976+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI115AssigneeStranger","Output":"--- PASS: TestI115AssigneeStranger (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.456324626+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI115AssigneeStranger","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.456326164+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI116MoveForbidden"}
+{"Time":"2026-12-04T19:23:25.456327865+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI116MoveForbidden","Output":"=== RUN   TestI116MoveForbidden\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.45818401+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI116MoveForbidden","Output":"--- PASS: TestI116MoveForbidden (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.458197605+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI116MoveForbidden","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.458214838+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI117CreateShared"}
+{"Time":"2026-12-04T19:23:25.458216685+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI117CreateShared","Output":"=== RUN   TestI117CreateShared\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.460428403+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI117CreateShared","Output":"--- PASS: TestI117CreateShared (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.460443886+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI117CreateShared","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.460448422+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI118SharedGetOwner"}
+{"Time":"2026-12-04T19:23:25.460450727+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI118SharedGetOwner","Output":"=== RUN   TestI118SharedGetOwner\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.462175885+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI118SharedGetOwner","Output":"--- PASS: TestI118SharedGetOwner (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.462179499+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI118SharedGetOwner","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.46218161+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI119SharedPutOwner"}
+{"Time":"2026-12-04T19:23:25.462183325+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI119SharedPutOwner","Output":"=== RUN   TestI119SharedPutOwner\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.464121611+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI119SharedPutOwner","Output":"--- PASS: TestI119SharedPutOwner (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.464126948+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI119SharedPutOwner","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.464140731+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI120SharedDeleteOwner"}
+{"Time":"2026-12-04T19:23:25.46414349+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI120SharedDeleteOwner","Output":"=== RUN   TestI120SharedDeleteOwner\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.465960756+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI120SharedDeleteOwner","Output":"--- PASS: TestI120SharedDeleteOwner (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.465974586+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI120SharedDeleteOwner","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.465985803+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI121SharedGetMember"}
+{"Time":"2026-12-04T19:23:25.46598734+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI121SharedGetMember","Output":"=== RUN   TestI121SharedGetMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.467737007+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI121SharedGetMember","Output":"--- PASS: TestI121SharedGetMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.467744179+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI121SharedGetMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.467755945+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI122SharedPutMember"}
+{"Time":"2026-12-04T19:23:25.467757764+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI122SharedPutMember","Output":"=== RUN   TestI122SharedPutMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.469731908+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI122SharedPutMember","Output":"--- PASS: TestI122SharedPutMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.46973814+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI122SharedPutMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.469750418+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI123SharedDeleteMember"}
+{"Time":"2026-12-04T19:23:25.469752246+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI123SharedDeleteMember","Output":"=== RUN   TestI123SharedDeleteMember\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.471404527+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI123SharedDeleteMember","Output":"--- PASS: TestI123SharedDeleteMember (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.471425827+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI123SharedDeleteMember","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.471437851+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI124SharedForeignGET"}
+{"Time":"2026-12-04T19:23:25.471439347+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI124SharedForeignGET","Output":"=== RUN   TestI124SharedForeignGET\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.47304672+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI124SharedForeignGET","Output":"--- PASS: TestI124SharedForeignGET (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.473049186+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI124SharedForeignGET","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.47305062+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI125SharedForeignPUT"}
+{"Time":"2026-12-04T19:23:25.473052275+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI125SharedForeignPUT","Output":"=== RUN   TestI125SharedForeignPUT\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.474800722+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI125SharedForeignPUT","Output":"--- PASS: TestI125SharedForeignPUT (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.474803298+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI125SharedForeignPUT","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.4748057+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI126SharedForeignDELETE"}
+{"Time":"2026-12-04T19:23:25.474807052+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI126SharedForeignDELETE","Output":"=== RUN   TestI126SharedForeignDELETE\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.476599842+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI126SharedForeignDELETE","Output":"--- PASS: TestI126SharedForeignDELETE (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.476611279+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI126SharedForeignDELETE","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.476614292+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI127WrongSharedAssignee"}
+{"Time":"2026-12-04T19:23:25.476615724+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI127WrongSharedAssignee","Output":"=== RUN   TestI127WrongSharedAssignee\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.478323015+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI127WrongSharedAssignee","Output":"--- PASS: TestI127WrongSharedAssignee (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.478334314+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI127WrongSharedAssignee","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.478343533+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI128SecondPage"}
+{"Time":"2026-12-04T19:23:25.478346602+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI128SecondPage","Output":"=== RUN   TestI128SecondPage\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.480342193+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI128SecondPage","Output":"--- PASS: TestI128SecondPage (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.480347097+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI128SecondPage","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.48034897+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI129LiteralSearch"}
+{"Time":"2026-12-04T19:23:25.480350216+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI129LiteralSearch","Output":"=== RUN   TestI129LiteralSearch\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.482742369+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI129LiteralSearch","Output":"--- PASS: TestI129LiteralSearch (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.482744707+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI129LiteralSearch","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.482746445+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI130HighPriority"}
+{"Time":"2026-12-04T19:23:25.482747693+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI130HighPriority","Output":"=== RUN   TestI130HighPriority\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.484748922+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI130HighPriority","Output":"--- PASS: TestI130HighPriority (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.484751457+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI130HighPriority","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.48475331+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI131DueRange"}
+{"Time":"2026-12-04T19:23:25.484754605+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI131DueRange","Output":"=== RUN   TestI131DueRange\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.48684232+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI131DueRange","Output":"--- PASS: TestI131DueRange (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.486846219+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI131DueRange","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.48684792+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI132AbsentQuery"}
+{"Time":"2026-12-04T19:23:25.486849256+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI132AbsentQuery","Output":"=== RUN   TestI132AbsentQuery\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.488968489+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI132AbsentQuery","Output":"--- PASS: TestI132AbsentQuery (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.488971636+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI132AbsentQuery","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.4889733+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI133BeyondLastPage"}
+{"Time":"2026-12-04T19:23:25.488974562+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI133BeyondLastPage","Output":"=== RUN   TestI133BeyondLastPage\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.491280748+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI133BeyondLastPage","Output":"--- PASS: TestI133BeyondLastPage (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.491290846+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI133BeyondLastPage","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.491301839+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI134DoneFilter"}
+{"Time":"2026-12-04T19:23:25.491304125+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI134DoneFilter","Output":"=== RUN   TestI134DoneFilter\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.493597754+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI134DoneFilter","Output":"--- PASS: TestI134DoneFilter (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.4936102+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI134DoneFilter","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.493615931+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI135PersonalFilter"}
+{"Time":"2026-12-04T19:23:25.493621259+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI135PersonalFilter","Output":"=== RUN   TestI135PersonalFilter\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.496167741+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI135PersonalFilter","Output":"--- PASS: TestI135PersonalFilter (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.496186026+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI135PersonalFilter","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.496190249+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI136PrioritySort"}
+{"Time":"2026-12-04T19:23:25.496191872+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI136PrioritySort","Output":"=== RUN   TestI136PrioritySort\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.498505314+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI136PrioritySort","Output":"--- PASS: TestI136PrioritySort (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.498508993+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI136PrioritySort","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.498525577+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI137DueSort"}
+{"Time":"2026-12-04T19:23:25.498527377+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI137DueSort","Output":"=== RUN   TestI137DueSort\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.500692329+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI137DueSort","Output":"--- PASS: TestI137DueSort (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.500695382+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI137DueSort","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.500696951+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI138UnicodeQuery"}
+{"Time":"2026-12-04T19:23:25.500698375+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI138UnicodeQuery","Output":"=== RUN   TestI138UnicodeQuery\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.502510398+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI138UnicodeQuery","Output":"--- PASS: TestI138UnicodeQuery (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.502519684+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI138UnicodeQuery","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.502530968+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI139ProjectFilter"}
+{"Time":"2026-12-04T19:23:25.502532836+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI139ProjectFilter","Output":"=== RUN   TestI139ProjectFilter\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.504444424+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI139ProjectFilter","Output":"--- PASS: TestI139ProjectFilter (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.504447342+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI139ProjectFilter","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.504449524+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI140ForeignProjectFilter"}
+{"Time":"2026-12-04T19:23:25.504450816+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI140ForeignProjectFilter","Output":"=== RUN   TestI140ForeignProjectFilter\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.505931739+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI140ForeignProjectFilter","Output":"--- PASS: TestI140ForeignProjectFilter (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.505938028+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI140ForeignProjectFilter","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.50594859+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI141QueryZeroLimit"}
+{"Time":"2026-12-04T19:23:25.505950545+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI141QueryZeroLimit","Output":"=== RUN   TestI141QueryZeroLimit\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.507323639+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI141QueryZeroLimit","Output":"--- PASS: TestI141QueryZeroLimit (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.50732632+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI141QueryZeroLimit","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.507327925+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI142QueryNegativePage"}
+{"Time":"2026-12-04T19:23:25.5073292+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI142QueryNegativePage","Output":"=== RUN   TestI142QueryNegativePage\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.508831267+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI142QueryNegativePage","Output":"--- PASS: TestI142QueryNegativePage (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.508836244+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI142QueryNegativePage","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.508839133+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI143QueryUnknownSort"}
+{"Time":"2026-12-04T19:23:25.508840466+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI143QueryUnknownSort","Output":"=== RUN   TestI143QueryUnknownSort\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.510205478+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI143QueryUnknownSort","Output":"--- PASS: TestI143QueryUnknownSort (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.510215984+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI143QueryUnknownSort","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.510226523+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI144QueryZeroProject"}
+{"Time":"2026-12-04T19:23:25.510228278+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI144QueryZeroProject","Output":"=== RUN   TestI144QueryZeroProject\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.511576911+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI144QueryZeroProject","Output":"--- PASS: TestI144QueryZeroProject (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.511585253+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI144QueryZeroProject","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.511601424+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI145QueryBadDate"}
+{"Time":"2026-12-04T19:23:25.511606415+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI145QueryBadDate","Output":"=== RUN   TestI145QueryBadDate\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.512982938+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI145QueryBadDate","Output":"--- PASS: TestI145QueryBadDate (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.512985243+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI145QueryBadDate","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.51298701+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI172RemovedMemberGET"}
+{"Time":"2026-12-04T19:23:25.51298831+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI172RemovedMemberGET","Output":"=== RUN   TestI172RemovedMemberGET\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.514625504+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI172RemovedMemberGET","Output":"--- PASS: TestI172RemovedMemberGET (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.51463062+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI172RemovedMemberGET","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.514641642+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI173RemovedMemberPUT"}
+{"Time":"2026-12-04T19:23:25.514643604+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI173RemovedMemberPUT","Output":"=== RUN   TestI173RemovedMemberPUT\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.516451634+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI173RemovedMemberPUT","Output":"--- PASS: TestI173RemovedMemberPUT (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.516461634+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI173RemovedMemberPUT","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.516472214+03:00","Action":"run","Package":"example.com/tasks/internal/handler","Test":"TestI174RemovedMemberDELETE"}
+{"Time":"2026-12-04T19:23:25.516473718+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI174RemovedMemberDELETE","Output":"=== RUN   TestI174RemovedMemberDELETE\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.518131114+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Test":"TestI174RemovedMemberDELETE","Output":"--- PASS: TestI174RemovedMemberDELETE (0.00s)\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.518141998+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Test":"TestI174RemovedMemberDELETE","Elapsed":0}
+{"Time":"2026-12-04T19:23:25.518155722+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Output":"PASS\n","OutputType":"frame"}
+{"Time":"2026-12-04T19:23:25.520104905+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Output":"coverage: 90.9% of statements in ./internal/service, ./internal/repository, ./internal/handler\n"}
+{"Time":"2026-12-04T19:23:26.5268977+03:00","Action":"output","Package":"example.com/tasks/internal/handler","Output":"ok  \texample.com/tasks/internal/handler\t5.097s\tcoverage: 90.9% of statements in ./internal/service, ./internal/repository, ./internal/handler\n"}
+{"Time":"2026-12-04T19:23:26.526937221+03:00","Action":"pass","Package":"example.com/tasks/internal/handler","Elapsed":5.097}

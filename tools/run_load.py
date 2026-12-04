@@ -58,7 +58,7 @@ def run_server(db, log):
         if process.poll() is not None:
             raise RuntimeError('Server exited before readiness')
         try:
-            with urllib.request.urlopen(url + '/api/tasks', timeout=.5) as response:
+            with urllib.request.urlopen(url + '/', timeout=.5) as response:
                 if response.status == 200:
                     return process, url
         except OSError:
@@ -107,7 +107,7 @@ for kind in (['read', 'write'] if a.only == 'all' else [a.only]):
             n = metrics['requests_total']['values']['count']
             n201 = metrics['created_total']['values']['count']
             with sqlite3.connect(db) as connection:
-                values = connection.execute("SELECT COUNT(*),COUNT(DISTINCT id),COALESCE(MIN(id),0),COALESCE(MAX(id),0),COALESCE(SUM(title='Нагрузка' AND done=0),0) FROM tasks").fetchone()
+                values = connection.execute("SELECT COUNT(*),COUNT(DISTINCT id),COALESCE(MIN(id),0),COALESCE(MAX(id),0),COALESCE(SUM(title='Нагрузка' AND status='new'),0) FROM tasks").fetchone()
             expected = (n201, n201, 1, n201, n201) if kind == 'write' else (0, 0, 0, 0, 0)
             checks = {
                 'database': values == expected,
@@ -116,7 +116,7 @@ for kind in (['read', 'write'] if a.only == 'all' else [a.only]):
                 'all_thresholds': all(t['ok'] for m in metrics.values() for t in m.get('thresholds', {}).values()),
             }
             validation = {'checks': checks, 'requests': n, 'N201': n201, 'rps_over_60s': n/60,
-                          'p95_ms': metrics['http_req_duration']['values']['p(95)'],
+                          'p95_ms': metrics['http_req_duration{phase:measurement}']['values']['p(95)'],
                           'sql_values': values, 'sql_expected': expected,
                           'sqlite_bytes': db.stat().st_size}
             (out / f'{name}-validation.json').write_text(json.dumps(validation, indent=2) + '\n')

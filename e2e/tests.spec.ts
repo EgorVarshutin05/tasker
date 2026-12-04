@@ -1,26 +1,23 @@
-import { test as base, expect, APIResponse, Page, Response, TestInfo } from '@playwright/test';
+import { test as base, expect, Page, TestInfo } from '@playwright/test';
 import { ChildProcess, spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'node:net';
 import { appendFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { parse, DefaultTreeAdapterMap } from 'parse5';
-
+import { createHash } from 'node:crypto';
 const root = path.resolve(__dirname, '..');
-type Task = { id: number; title: string; done: boolean };
 type SQLRow = Record<string, string | number | null>;
-
 class AppServer {
-  process?: ChildProcess;
-  url = '';
-  readonly db: string;
-  readonly log: string;
-  constructor(readonly info: TestInfo) {
-    this.db = info.outputPath('tasks.db');
-    this.log = info.outputPath('server.log');
-    mkdirSync(path.dirname(this.db), { recursive: true });
-  }
-  sql(query: string, args: unknown[] = []): SQLRow[] {
-    const script = `import sqlite3,json,sys
+    process?: ChildProcess;
+    url = '';
+    readonly db: string;
+    readonly log: string;
+    constructor(readonly info: TestInfo) {
+        this.db = info.outputPath('tasks.db');
+        this.log = info.outputPath('server.log');
+        mkdirSync(path.dirname(this.db), { recursive: true });
+    }
+    sql(query: string, args: unknown[] = []): SQLRow[] {
+        const script = `import sqlite3,json,sys
 c=sqlite3.connect(sys.argv[1],timeout=5)
 c.row_factory=sqlite3.Row
 r=c.execute(sys.argv[2],json.loads(sys.argv[3]))
@@ -28,213 +25,396 @@ rows=[dict(x) for x in r.fetchall()] if r.description else []
 c.commit()
 c.close()
 print(json.dumps(rows,ensure_ascii=False))`;
-    return JSON.parse(execFileSync('python3', ['-c', script, this.db, query, JSON.stringify(args)], { encoding: 'utf8' }));
-  }
-  async start(): Promise<void> {
-    const socket = createServer();
-    await new Promise<void>((resolve, reject) => { socket.once('error', reject); socket.listen(0, '127.0.0.1', resolve); });
-    const address = socket.address();
-    if (!address || typeof address === 'string') throw new Error('No TCP port');
-    const port = address.port;
-    await new Promise<void>((resolve, reject) => socket.close(err => err ? reject(err) : resolve()));
-    this.url = `http://127.0.0.1:${port}`;
-    const binary = process.env.TASKS_BINARY || path.join(root, 'bin/tasks');
-    const child = spawn(binary, [], { env: { ...process.env, ADDR: `127.0.0.1:${port}`, DB_PATH: this.db }, stdio: ['ignore', 'pipe', 'pipe'] });
-    this.process = child;
-    let spawnError: Error | undefined;
-    child.once('error', error => { spawnError = error; });
-    child.stdout?.on('data', data => appendFileSync(this.log, data));
-    child.stderr?.on('data', data => appendFileSync(this.log, data));
-    const end = Date.now() + 5_000;
-    while (Date.now() < end) {
-      if (spawnError) throw spawnError;
-      if (child.exitCode !== null) throw new Error(`Server exited: ${child.exitCode}`);
-      try {
-        const response = await fetch(`${this.url}/api/tasks`, { signal: AbortSignal.timeout(500) });
-        if (response.status === 200) return;
-      } catch (_) { /* Poll process readiness, never replace HTTP. */ }
-      await new Promise(resolve => setTimeout(resolve, 50));
+        return JSON.parse(execFileSync('python3', ['-c', script, this.db, query, JSON.stringify(args)], { encoding: 'utf8' }));
     }
-    throw new Error('Server readiness exceeded 5 seconds');
-  }
-  async stop(): Promise<void> {
-    const child = this.process;
-    if (!child || child.exitCode !== null || child.signalCode !== null) return;
-    await new Promise<void>((resolve, reject) => {
-      const timer = setTimeout(() => { child.kill('SIGKILL'); reject(new Error('Shutdown exceeded 5 seconds')); }, 5_000);
-      child.once('exit', () => { clearTimeout(timer); resolve(); });
-      child.kill('SIGTERM');
-    });
-    this.process = undefined;
-  }
-  seed(): void { this.sql('INSERT INTO tasks(id,title,done) VALUES(1,?,0)', ['Отчет']); }
-  rows(): SQLRow[] { return this.sql('SELECT id,title,done FROM tasks ORDER BY id'); }
+    async start(): Promise<void> {
+        const socket = createServer();
+        await new Promise<void>((resolve, reject) => {
+            socket.once('error', reject);
+            socket.listen(0, '127.0.0.1', resolve);
+        });
+        const address = socket.address();
+        if (!address || typeof address === 'string') {
+            throw new Error('No TCP port');
+        }
+        const port = address.port;
+        await new Promise<void>((resolve, reject) => socket.close(err => err ? reject(err) : resolve()));
+        this.url = `http://127.0.0.1:${port}`;
+        const binary = process.env.TASKS_BINARY || path.join(root, 'bin/tasks');
+        const child = spawn(binary, [], { env: { ...process.env, ADDR: `127.0.0.1:${port}`, DB_PATH: this.db }, stdio: ['ignore', 'pipe', 'pipe'] });
+        this.process = child;
+        let spawnError: Error | undefined;
+        child.once('error', error => {
+            spawnError = error;
+        });
+        child.stdout?.on('data', data => appendFileSync(this.log, data));
+        child.stderr?.on('data', data => appendFileSync(this.log, data));
+        const end = Date.now() + 5000;
+        while (Date.now() < end) {
+            if (spawnError) {
+                throw spawnError;
+            }
+            if (child.exitCode !== null) {
+                throw new Error(`Server exited: ${child.exitCode}`);
+            }
+            try {
+                const response = await fetch(`${this.url}/api/tasks`, { signal: AbortSignal.timeout(500) });
+                if (response.status === 401) {
+                    return;
+                }
+            }
+            catch (_) {
+            }
+            await new Promise(resolve => setTimeout(resolve, 50));
+        }
+        throw new Error('Server readiness exceeded 5 seconds');
+    }
+    async stop(): Promise<void> {
+        const child = this.process;
+        if (!child || child.exitCode !== null || child.signalCode !== null) {
+            return;
+        }
+        await new Promise<void>((resolve, reject) => {
+            const timer = setTimeout(() => {
+                child.kill('SIGKILL');
+                reject(new Error('Shutdown exceeded 5 seconds'));
+            }, 5000);
+            child.once('exit', () => {
+                clearTimeout(timer);
+                resolve();
+            });
+            child.kill('SIGTERM');
+        });
+        this.process = undefined;
+    }
 }
-
-const test = base.extend<{ app: AppServer }>({
-  app: async ({ browser }, use, info) => {
-    await info.attach('browser-version', { body: JSON.stringify({ version: browser.version(), executableOverride: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || null }), contentType: 'application/json' });
-    const app = new AppServer(info);
-    try { await app.start(); await use(app); }
-    finally { await app.stop(); }
-  },
+const test = base.extend<{
+    app: AppServer;
+}>({
+    app: async ({ browser }, use, info) => {
+        await info.attach('browser-version', { body: JSON.stringify({ version: browser.version(), executableOverride: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || null }), contentType: 'application/json' });
+        const app = new AppServer(info);
+        try {
+            await app.start();
+            await use(app);
+        }
+        finally {
+            await app.stop();
+        }
+    },
 });
-async function json(response: APIResponse | Response, status: number, body: unknown): Promise<void> {
-  expect(response.status()).toBe(status);
-  expect(response.headers()['content-type']).toBe('application/json; charset=utf-8');
-  expect(await response.json()).toEqual(body);
+const password = 'password1234';
+const fixtureHash = "$2a$04$i35ztzoGJdyPcYTc6OzzQuh1yOXCvcyCArlaPVsf7r1cAD9FK8bhy";
+function seedAccounts(app: AppServer) {
+    app.sql('INSERT INTO users(id,email,name,password_hash) VALUES(1,?,?,?),(2,?,?,?),(3,?,?,?)', ['owner@example.com', 'Владелец', fixtureHash, 'member@example.com', 'Участник', fixtureHash, 'other@example.com', 'Посторонний', fixtureHash]);
+    for (const id of [1, 2, 3]) {
+        const token = id.toString(16).padStart(64, '0');
+        app.sql('INSERT INTO sessions VALUES(?,?,4102444800)', [createHash('sha256').update(token).digest('hex'), id]);
+    }
 }
-const initial: Task = { id: 1, title: 'Отчет', done: false };
-function waitResponse(page: Page, method: string, suffix: string): Promise<Response> {
-  return page.waitForResponse(r => r.request().method() === method && new URL(r.url()).pathname === suffix, { timeout: 5_000 });
+function seedTask(app: AppServer, title = 'Отчёт', status = 'new', project = false) {
+    app.sql("INSERT INTO tasks(id,owner_id,project_id,assignee_id,title,description,status,priority,due_date,created_at,updated_at) VALUES(1,1,?,NULL,?,'Детали',?,'high','2027-01-15','2026-12-01T10:00:00Z','2026-12-01T10:00:00Z')", [project ? 1 : null, title, status]);
 }
-
-test('A01 creation and whitespace rejection', async ({ app, page }) => {
-  await page.goto(app.url);
-  await expect(page.locator('#title-input')).not.toHaveAttribute('required');
-  await page.locator('#title-input').fill('  Отчет  ');
-  let pending = waitResponse(page, 'POST', '/api/tasks');
-  await page.locator('#create-button').click();
-  await json(await pending, 201, initial);
-  const row = page.locator('#tasks-body tr[data-id="1"]');
-  await expect(row).toHaveCount(1);
-  await expect(row.locator('.title')).toHaveText('Отчет', { useInnerText: false });
-  await expect(row.locator('.status')).toHaveText('Не выполнена');
-  await expect(page.locator('#title-input')).toHaveValue('');
-  await page.locator('#title-input').fill('   ');
-  pending = waitResponse(page, 'POST', '/api/tasks');
-  await page.locator('#create-button').click();
-  await json(await pending, 400, { error: 'title_length' });
-  await expect(page.locator('#error-banner')).toHaveText('Название: от 1 до 100 символов');
-  await expect(page.locator('#title-input')).toHaveValue('   ');
-  await expect(page.locator('#tasks-body tr')).toHaveCount(1);
-  expect(app.rows()).toEqual([{ id: 1, title: 'Отчет', done: 0 }]);
-});
-
-test('A02 empty and ID-ordered list', async ({ app, page, request }) => {
-  await page.goto(app.url);
-  await json(await request.get(`${app.url}/api/tasks`), 200, []);
-  await expect(page.locator('#tasks-body tr')).toHaveCount(0);
-  await json(await request.post(`${app.url}/api/tasks`, { data: { title: 'Б' } }), 201, { id: 1, title: 'Б', done: false });
-  await json(await request.post(`${app.url}/api/tasks`, { data: { title: 'А' } }), 201, { id: 2, title: 'А', done: false });
-  await page.reload();
-  await json(await request.get(`${app.url}/api/tasks`), 200, [{ id: 1, title: 'Б', done: false }, { id: 2, title: 'А', done: false }]);
-  await expect(page.locator('#tasks-body tr')).toHaveCount(2);
-  expect(await page.locator('#tasks-body tr').evaluateAll(rows => rows.map(r => r.getAttribute('data-id')))).toEqual(['1', '2']);
-  expect(await page.locator('#tasks-body .title').allTextContents()).toEqual(['Б', 'А']);
-});
-
-test('A03 completion persists across real process restart', async ({ app, page, request }) => {
-  app.seed();
-  await page.goto(app.url);
-  const completed = { ...initial, done: true };
-  const pending = waitResponse(page, 'PATCH', '/api/tasks/1/done');
-  await page.locator('.done-button').click();
-  await json(await pending, 200, completed);
-  await expect(page.locator('.status')).toHaveText('Выполнена');
-  await expect(page.locator('.done-button')).toBeDisabled();
-  await json(await request.patch(`${app.url}/api/tasks/1/done`), 200, completed);
-  const oldPID = app.process?.pid;
-  await app.stop();
-  await app.start();
-  expect(app.process?.pid).not.toBe(oldPID);
-  await page.goto(app.url);
-  await json(await request.get(`${app.url}/api/tasks`), 200, [completed]);
-  await expect(page.locator('#tasks-body tr[data-id="1"]')).toHaveCount(1);
-  await expect(page.locator('.title')).toHaveText('Отчет');
-  await expect(page.locator('.status')).toHaveText('Выполнена');
-  await expect(page.locator('.done-button')).toBeDisabled();
-  expect(app.rows()).toEqual([{ id: 1, title: 'Отчет', done: 1 }]);
-});
-
-test('A04 physical deletion and repeat 404', async ({ app, page, request }) => {
-  // Observe the real Fetch body: Chromium CDP does not expose 204 bodies.
-  await page.addInitScript(() => {
-    const original = window.fetch.bind(window);
-    window.fetch = async (...args: Parameters<typeof fetch>) => {
-      const response = await original(...args);
-      if (response.status === 204) {
-        (window as unknown as { __deleteBytes: number }).__deleteBytes = (await response.clone().arrayBuffer()).byteLength;
-      }
-      return response;
-    };
-  });
-  app.seed();await page.goto(app.url);
-  const pending = waitResponse(page, 'DELETE', '/api/tasks/1');
-  await page.locator('.delete-button').click();
-  const response = await pending;
-  expect(response.status()).toBe(204);
-  await expect.poll(() => page.evaluate(() => (window as unknown as { __deleteBytes: number }).__deleteBytes)).toBe(0);
-  await expect(page.locator('tr[data-id="1"]')).toHaveCount(0);
-  await json(await request.delete(`${app.url}/api/tasks/1`), 404, { error: 'not_found' });
-  await json(await request.get(`${app.url}/api/tasks`), 200, []);
-  expect(app.rows()).toEqual([]);
-});
-
-test('A05 live DROP TABLE is displayed as storage failure', async ({ app, page }) => {
-  await page.goto(app.url);await page.locator('#title-input').fill('Отчет');
-  app.sql('DROP TABLE tasks');
-  const pending = waitResponse(page, 'POST', '/api/tasks');
-  await page.locator('#create-button').click();
-  await json(await pending, 500, { error: 'storage' });
-  await expect(page.locator('#error-banner')).toHaveText('Хранилище недоступно');
-  await expect(page.locator('#title-input')).toHaveValue('Отчет');
-  await expect(page.locator('#tasks-body tr')).toHaveCount(0);
-  expect(app.sql("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name='tasks'")).toEqual([{ n: 0 }]);
-});
-
-async function prepareXSS(page: Page): Promise<{ count: number }> {
-  await page.addInitScript(() => { (window as unknown as { __xss: number }).__xss = 0; });
-  const dialogs = { count: 0 };
-  page.on('dialog', async dialog => { dialogs.count++; await dialog.dismiss(); });
-  return dialogs;
+function seedProject(app: AppServer) {
+    app.sql("INSERT INTO projects VALUES(1,'Запуск',1)");
+    app.sql("INSERT INTO members VALUES(1,1,'owner')");
+    app.sql("INSERT INTO members VALUES(1,2,'member')");
 }
-async function xssState(page: Page, payload: string, dialogs: { count: number }): Promise<void> {
-  expect(await page.locator('.title').textContent()).toBe(payload);
-  await expect(page.locator('.title img, .title script')).toHaveCount(0);
-  expect(await page.evaluate(() => (window as unknown as { __xss: number }).__xss)).toBe(0);
-  expect(dialogs.count).toBe(0);
+function seedPages(app: AppServer) {
+    for (let i = 0; i < 22; i++)
+        app.sql("INSERT INTO tasks(owner_id,title,description,status,priority,due_date,created_at,updated_at) VALUES(1,?,'','new',?,'','2026-12-01T10:00:00Z','2026-12-01T10:00:00Z')", ['Задача ' + i, i % 2 ? 'high' : 'low']);
 }
-
-test('S04 fetch appends XSS payload as text', async ({ app, page }) => {
-  const payload = '<img src=x onerror=window.__xss=1>';
-  const dialogs = await prepareXSS(page);
-  await page.goto(app.url);await page.locator('#title-input').fill(payload);
-  const pending = waitResponse(page, 'POST', '/api/tasks');
-  await page.locator('#create-button').click();
-  await json(await pending, 201, { id: 1, title: payload, done: false });
-  await expect(page.locator('#tasks-body tr')).toHaveCount(1);
-  await xssState(page, payload, dialogs);
-  await page.waitForTimeout(500);
-  await xssState(page, payload, dialogs);
-  expect(app.rows()).toEqual([{ id: 1, title: payload, done: 0 }]);
+async function openWorkspace(app: AppServer, page: Page, user = 1) {
+    await page.context().addCookies([{ name: 'session', value: user.toString(16).padStart(64, '0'), url: app.url, httpOnly: true, sameSite: 'Strict' }]);
+    await page.goto(app.url);
+    await expect(page.locator('#workspace')).toBeVisible();
+    await expect(page.locator('#task-count')).toContainText('Всего:');
+}
+async function prepare(app: AppServer, page: Page, kind = 'empty', user = 1) {
+    seedAccounts(app);
+    if (kind === 'project' || kind === 'shared') {
+        seedProject(app);
+    }
+    if (kind === 'task' || kind === 'shared') {
+        seedTask(app, 'Отчёт', 'new', kind === 'shared');
+    }
+    if (kind === 'done') {
+        seedTask(app, 'Отчёт', 'done');
+    }
+    if (kind === 'pages') {
+        seedPages(app);
+    }
+    await openWorkspace(app, page, user);
+    if (kind === 'project' || kind === 'shared') {
+        await page.locator('#project-list').getByRole('button', { name: 'Запуск', exact: true }).click();
+        await expect(page.locator('#list-title')).toHaveText('Запуск');
+        await expect(page.locator('#task-count')).toContainText('Всего:');
+    }
+}
+async function openEditor(page: Page) {
+    await page.getByRole('button', { name: 'Отчёт', exact: true }).click();
+    await expect(page.locator('#task-dialog')).toBeVisible();
+}
+async function openDeletion(app: AppServer, page: Page) {
+    await prepare(app, page, 'task');
+    await openEditor(page);
+    await page.locator('#delete-task').click();
+    await expect(page.locator('#confirm-dialog')).toBeVisible();
+}
+async function emptyTaskForm(page: Page) {
+    await page.locator('#new-task').click();
+    await expect(page.locator('#task-dialog')).toBeVisible();
+}
+async function saveTask(page: Page) {
+    await page.locator('#task-form').getByRole('button', { name: 'Сохранить', exact: true }).click();
+}
+test('A001 Регистрация в интерфейсе', async ({ app, page }) => {
+    await page.goto(app.url);
+    await page.locator('#auth-toggle').click();
+    await page.getByLabel('Имя', { exact: true }).fill('Анна');
+    await page.getByLabel('Электронная почта', { exact: true }).fill('anna@example.com');
+    await page.getByLabel('Пароль', { exact: true }).fill(password);
+    await page.getByRole('button', { name: 'Зарегистрироваться', exact: true }).click();
+    await expect(page.locator('#workspace')).toBeVisible();
+    expect(app.sql('SELECT email,name FROM users')).toEqual([{ email: 'anna@example.com', name: 'Анна' }]);
 });
-
-type Node = DefaultTreeAdapterMap['node'];
-function descendants(node: Node): Node[] {
-  return [node, ...('childNodes' in node ? node.childNodes.flatMap(descendants) : [])];
-}
-function text(node: Node): string {
-  if (node.nodeName === '#text' && 'value' in node) return node.value;
-  return 'childNodes' in node ? node.childNodes.map(text).join('') : '';
-}
-
-test('S05 raw server HTML escapes stored script', async ({ app, page, request }) => {
-  const payload = '<script>window.__xss=1</script>';
-  await json(await request.post(`${app.url}/api/tasks`, { data: { title: payload } }), 201, { id: 1, title: payload, done: false });
-  const raw = await request.get(app.url);
-  expect(raw.status()).toBe(200);
-  expect(raw.headers()['content-type']).toBe('text/html; charset=utf-8');
-  const nodes = descendants(parse(await raw.text()));
-  const cells = nodes.filter(n => 'tagName' in n && n.tagName === 'td' && n.attrs.some(a => a.name === 'class' && a.value === 'title'));
-  expect(cells).toHaveLength(1);
-  expect(text(cells[0])).toBe(payload);
-  expect(descendants(cells[0]).filter(n => 'tagName' in n && ['script', 'img'].includes(n.tagName))).toHaveLength(0);
-  const dialogs = await prepareXSS(page);
-  await page.goto(app.url);
-  await expect(page.locator('#tasks-body tr')).toHaveCount(1);
-  await xssState(page, payload, dialogs);
-  await page.waitForTimeout(500);
-  await xssState(page, payload, dialogs);
-  expect(app.rows()).toEqual([{ id: 1, title: payload, done: 0 }]);
+test('A002 Вход в интерфейсе', async ({ app, page }) => {
+    seedAccounts(app);
+    await page.goto(app.url);
+    await page.getByLabel('Электронная почта', { exact: true }).fill('owner@example.com');
+    await page.getByLabel('Пароль', { exact: true }).fill(password);
+    await page.getByRole('button', { name: 'Войти', exact: true }).click();
+    await expect(page.locator('#workspace')).toBeVisible();
+    await expect(page.locator('#user-name')).toHaveText('Владелец');
+});
+test('A003 Неверный пароль в интерфейсе', async ({ app, page }) => {
+    seedAccounts(app);
+    await page.goto(app.url);
+    await page.getByLabel('Электронная почта', { exact: true }).fill('owner@example.com');
+    await page.getByLabel('Пароль', { exact: true }).fill('wrong-password');
+    await page.getByRole('button', { name: 'Войти', exact: true }).click();
+    await expect(page.locator('#auth-error')).toContainText('Проверьте почту и пароль');
+    await expect(page.locator('#auth-view')).toBeVisible();
+});
+test('A004 Выход в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page);
+    await page.locator('#logout').click();
+    await expect(page.locator('#auth-view')).toBeVisible();
+    expect(app.sql('SELECT count(*) AS n FROM sessions WHERE user_id=1')[0].n).toBe(0);
+});
+test('A005 Создание задачи в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page);
+    await emptyTaskForm(page);
+    await page.locator('#task-form [name=title]').fill('  Подготовить отчёт  ');
+    await page.locator('#task-form [name=description]').fill('Данные за месяц');
+    await page.locator('#task-form [name=priority]').selectOption('high');
+    await page.locator('#task-form [name=due_date]').fill('2027-01-15');
+    await saveTask(page);
+    await expect(page.getByRole('button', { name: 'Подготовить отчёт', exact: true })).toBeVisible();
+    expect(app.sql('SELECT title,description,priority,due_date FROM tasks')).toEqual([{ title: 'Подготовить отчёт', description: 'Данные за месяц', priority: 'high', due_date: '2027-01-15' }]);
+});
+test('A006 Название из пробелов в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page);
+    await emptyTaskForm(page);
+    await page.locator('#task-form [name=title]').fill('   ');
+    await saveTask(page);
+    await expect(page.locator('#task-form .form-error')).toContainText('Проверьте поля');
+    expect(app.sql('SELECT count(*) AS n FROM tasks')[0].n).toBe(0);
+});
+test('A007 Редактирование названия', async ({ app, page }) => {
+    await prepare(app, page, 'task');
+    await openEditor(page);
+    await page.locator('#task-form [name=title]').fill('Обновлённый отчёт');
+    await saveTask(page);
+    await expect(page.getByRole('button', { name: 'Обновлённый отчёт', exact: true })).toBeVisible();
+    expect(app.sql('SELECT title FROM tasks WHERE id=1')[0].title).toBe('Обновлённый отчёт');
+});
+test('A008 Завершение задачи', async ({ app, page }) => {
+    await prepare(app, page, 'task');
+    await page.locator('.status-select').selectOption('done');
+    await expect(page.locator('.status-select')).toHaveValue('done');
+    expect(app.sql('SELECT status FROM tasks WHERE id=1')[0].status).toBe('done');
+});
+test('A009 Повторное открытие задачи', async ({ app, page }) => {
+    await prepare(app, page, 'done');
+    await page.locator('.status-select').selectOption('new');
+    await expect(page.locator('.status-select')).toHaveValue('new');
+    expect(app.sql('SELECT status FROM tasks WHERE id=1')[0].status).toBe('new');
+});
+test('A010 Пустой список в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page);
+    await page.reload();
+    await expect(page.getByText('Задач пока нет', { exact: true })).toBeVisible();
+    await expect(page.locator('.task-card')).toHaveCount(0);
+});
+test('A011 Первая страница списка', async ({ app, page }) => {
+    await prepare(app, page, 'pages');
+    await page.reload();
+    await expect(page.locator('.task-card')).toHaveCount(20);
+});
+test('A012 Вторая страница списка', async ({ app, page }) => {
+    await prepare(app, page, 'pages');
+    await page.locator('#next-page').click();
+    await expect(page.locator('.task-card')).toHaveCount(2);
+    await expect(page.locator('#page-number')).toHaveText('2');
+});
+test('A013 Фильтр приоритета в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page, 'pages');
+    await page.locator('#filters [name=priority]').selectOption('high');
+    await expect(page.locator('.task-card')).toHaveCount(11);
+    await expect(page.locator('#page-number')).toHaveText('1');
+});
+test('A014 Поиск без совпадений в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page, 'pages');
+    await page.locator('#filters [name=q]').fill('несуществующая');
+    await expect(page.locator('.task-card')).toHaveCount(0);
+});
+test('A015 Сброс фильтров', async ({ app, page }) => {
+    await prepare(app, page, 'pages');
+    await page.locator('#filters [name=q]').fill('несуществующая');
+    await expect(page.locator('.task-card')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Сбросить', exact: true }).click();
+    await expect(page.locator('.task-card')).toHaveCount(20);
+    await expect(page.locator('#filters [name=q]')).toHaveValue('');
+});
+test('A016 Сессия после перезапуска', async ({ app, page }) => {
+    await prepare(app, page);
+    await app.stop();
+    await app.start();
+    await page.goto(app.url);
+    await expect(page.locator('#workspace')).toBeVisible();
+    await expect(page.locator('#user-name')).toHaveText('Владелец');
+});
+test('A017 Задача после перезапуска', async ({ app, page }) => {
+    await prepare(app, page, 'task');
+    await app.stop();
+    await app.start();
+    await page.goto(app.url);
+    await expect(page.getByRole('button', { name: 'Отчёт', exact: true })).toBeVisible();
+});
+test('A018 Создание проекта в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page);
+    await page.locator('#new-project').click();
+    await page.locator('#project-form [name=name]').fill('Запуск');
+    await page.locator('#project-form').getByRole('button', { name: 'Создать проект', exact: true }).click();
+    await expect(page.locator('#list-title')).toHaveText('Запуск');
+    expect(app.sql('SELECT role FROM members WHERE user_id=1')[0].role).toBe('owner');
+});
+test('A019 Добавление участника в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page, 'project');
+    await page.locator('#team-button').click();
+    await page.locator('#member-form [name=email]').fill('other@example.com');
+    await page.locator('#member-form').getByRole('button', { name: 'Добавить участника', exact: true }).click();
+    await expect(page.locator('#members .member')).toHaveCount(3);
+});
+test('A020 Удаление участника в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page, 'shared');
+    app.sql('UPDATE tasks SET assignee_id=2 WHERE id=1');
+    await page.locator('#team-button').click();
+    await page.getByRole('button', { name: 'Убрать Участник из проекта', exact: true }).click();
+    await expect(page.locator('#members .member')).toHaveCount(1);
+    expect(app.sql('SELECT assignee_id FROM tasks WHERE id=1')[0].assignee_id).toBeNull();
+});
+test('A021 Участник не видит управление командой', async ({ app, page }) => {
+    await prepare(app, page, 'project', 2);
+    await page.locator('#team-button').click();
+    await expect(page.locator('#member-form')).toBeHidden();
+    await expect(page.locator('#members .member')).toHaveCount(2);
+});
+test('A022 Назначение исполнителя в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page, 'shared');
+    await openEditor(page);
+    await page.locator('#task-form [name=assignee_id]').selectOption({ label: 'Участник' });
+    await saveTask(page);
+    await expect(page.locator('#task-dialog')).toBeHidden();
+    expect(app.sql('SELECT assignee_id FROM tasks WHERE id=1')[0].assignee_id).toBe(2);
+});
+test('A023 Добавление комментария в интерфейсе', async ({ app, page }) => {
+    await prepare(app, page, 'shared', 2);
+    await openEditor(page);
+    await page.locator('#comment-form [name=body]').fill('Приступаю');
+    await page.locator('#comment-form').getByRole('button', { name: 'Отправить', exact: true }).click();
+    await expect(page.locator('#comments')).toContainText('Приступаю');
+    expect(app.sql('SELECT author_id FROM comments')[0].author_id).toBe(2);
+});
+test('A024 Чтение комментария коллеги', async ({ app, page }) => {
+    seedAccounts(app);
+    seedProject(app);
+    seedTask(app, 'Отчёт', 'new', true);
+    app.sql("INSERT INTO comments VALUES(1,1,2,'Приступаю','2026-12-01T11:00:00Z')");
+    await openWorkspace(app, page);
+    await page.locator('#project-list').getByRole('button', { name: 'Запуск', exact: true }).click();
+    await expect(page.locator('#list-title')).toHaveText('Запуск');
+    await page.getByRole('button', { name: 'Отчёт', exact: true }).click();
+    await expect(page.locator('#comments')).toContainText('Приступаю');
+    await expect(page.locator('#comments')).toContainText('Участник');
+});
+test('A025 Отмена удаления', async ({ app, page }) => {
+    await openDeletion(app, page);
+    await page.locator('#cancel-delete').click();
+    await expect(page.locator('#task-dialog')).toBeVisible();
+    expect(app.sql('SELECT count(*) AS n FROM tasks')[0].n).toBe(1);
+});
+test('A026 Подтверждение удаления', async ({ app, page }) => {
+    await openDeletion(app, page);
+    await page.locator('#confirm-delete').click();
+    await expect(page.locator('.task-card')).toHaveCount(0);
+    expect(app.sql('SELECT count(*) AS n FROM tasks')[0].n).toBe(0);
+});
+test('A027 Сообщение об отказе хранения', async ({ app, page }) => {
+    await prepare(app, page);
+    await emptyTaskForm(page);
+    await page.locator('#task-form [name=title]').fill('Сбой');
+    app.sql('DROP TABLE tasks');
+    await saveTask(page);
+    await expect(page.locator('#task-form .form-error')).toContainText('Не удалось сохранить');
+    await expect(page.locator('#task-dialog')).toBeVisible();
+    await expect(page.locator('#task-form [name=title]')).toHaveValue('Сбой');
+});
+test('A028 Мобильная раскладка', async ({ app, page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    seedAccounts(app);
+    seedTask(app, 'Мобильная задача');
+    await openWorkspace(app, page);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    await page.screenshot({ path: base.info().outputPath('mobile.png'), fullPage: true });
+});
+test('A029 Открытие формы клавиатурой', async ({ app, page }) => {
+    await prepare(app, page);
+    await page.locator('#new-task').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#task-dialog')).toBeVisible();
+});
+test('A030 Закрытие формы клавиатурой', async ({ app, page }) => {
+    await prepare(app, page);
+    await emptyTaskForm(page);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#task-dialog')).toBeHidden();
+});
+test('S041 XSS при добавлении задачи', async ({ app, page }) => {
+    await prepare(app, page);
+    await emptyTaskForm(page);
+    const payload = '<img src=x onerror="window.xss=1">';
+    await page.locator('#task-form [name=title]').fill(payload);
+    await saveTask(page);
+    await expect(page.getByRole('button', { name: payload, exact: true })).toBeVisible();
+    await expect(page.locator('#task-list img')).toHaveCount(0);
+    expect(await page.evaluate(() => ('xss' in window))).toBe(false);
+});
+test('S042 XSS при чтении сохранённой задачи', async ({ app, page }) => {
+    seedAccounts(app);
+    const payload = '<img src=x onerror="window.xss=1">';
+    seedTask(app, payload);
+    await openWorkspace(app, page);
+    await expect(page.getByRole('button', { name: payload, exact: true })).toBeVisible();
+    await expect(page.locator('#task-list img')).toHaveCount(0);
+    expect(await page.evaluate(() => ('xss' in window))).toBe(false);
+});
+test('S043 XSS в комментарии', async ({ app, page }) => {
+    await prepare(app, page, 'shared');
+    await openEditor(page);
+    await page.locator('#comment-form [name=body]').fill('<script>window.xss=1</script>');
+    await page.locator('#comment-form').getByRole('button', { name: 'Отправить', exact: true }).click();
+    await expect(page.locator('#comments')).toContainText('<script>window.xss=1</script>');
+    expect(await page.evaluate(() => ('xss' in window))).toBe(false);
 });

@@ -1,0 +1,27 @@
+{
+  "handler": {
+    "covered": 236,
+    "total": 238,
+    "percent": 99.15966386554622
+  },
+  "repository": {
+    "covered": 170,
+    "total": 200,
+    "percent": 85.0
+  },
+  "service": {
+    "covered": 218,
+    "total": 223,
+    "percent": 97.75784753363229
+  },
+  "total": {
+    "covered": 624,
+    "total": 661,
+    "percent": 94.40242057488653
+  },
+  "thresholds": {
+    "total": 85,
+    "service": 90
+  },
+  "passed": true
+}

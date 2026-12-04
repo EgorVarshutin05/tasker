@@ -1,0 +1,30 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric}
+\definecolor{ink}{HTML}{243128}
+\definecolor{accent}{HTML}{24694E}
+\definecolor{soft}{HTML}{EAF3ED}
+\tikzset{box/.style={draw=accent,rounded corners=3pt,fill=soft,text=ink,align=center,minimum height=12mm,text width=34mm,font=\sffamily\small}, edge/.style={-{Stealth[length=2.3mm]},thick,draw=accent}, label/.style={font=\sffamily\scriptsize,text=ink,fill=white,inner sep=2pt}}
+\begin{document}
+\shorthandoff{"}
+\begin{tikzpicture}
+
+\node[box] (users) {users\\пользователи};
+\node[box,right=20mm of users] (projects) {projects\\проекты};
+\node[box,right=20mm of projects] (members) {members\\состав и роли};
+\node[box,below=24mm of users] (sessions) {sessions\\хеш токена и срок};
+\node[box,below=24mm of projects] (tasks) {tasks\\создатель, проект,\\исполнитель};
+\node[box,below=24mm of members] (comments) {comments\\автор и текст};
+\draw[edge] (sessions) -- node[label,left]{user\_id} (users);
+\draw[edge] (projects) -- node[label,above]{owner\_id} (users);
+\draw[edge] (members) -- node[label,above]{project\_id} (projects);
+\draw[edge] (members.north) -- ++(0,10mm) -| node[label,near start,above]{user\_id} (users.north);
+\draw[edge] (tasks) -- node[label,right]{project\_id} (projects);
+\draw[edge] (tasks.north west) -- ++(-6mm,8mm) -| node[label,near start,above]{owner\_id / assignee\_id} (users.south east);
+\draw[edge] (comments) -- node[label,below,align=center]{task\_id\\CASCADE} (tasks);
+\draw[edge] (comments.east) -- ++(8mm,0) |- ([yshift=20mm]users.north) -| node[label,near start,above]{author\_id} (users.north west);
+\node[font=\sffamily\scriptsize,align=left,below=10mm of tasks,text width=145mm] {Стрелка направлена от внешнего ключа к родительской таблице. Один пользователь имеет много сессий; один проект имеет много участников и задач; одна задача имеет много комментариев. project\_id и assignee\_id задачи допускают NULL. Удаление задачи удаляет её комментарии.};
+\end{tikzpicture}
+\end{document}

@@ -2,148 +2,203 @@ package repository_test
 
 import (
 	"context"
-	"errors"
+	"database/sql"
 	"example.com/tasks/internal/model"
 	"example.com/tasks/internal/repository"
 	"example.com/tasks/internal/service"
 	"example.com/tasks/internal/testutil"
-	"os"
 	"path/filepath"
-	"reflect"
+	"sync"
 	"testing"
 )
 
-func TestI01RepositoryCreateList(t *testing.T) {
-	db, path := testutil.Fixture(t, false)
+func legacyPath(t *testing.T) string {
+	t.Helper()
+	p := filepath.Join(t.TempDir(), "old.db")
+	db, e := sql.Open("sqlite3", p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	testutil.Exec(t, db, "CREATE TABLE tasks(id INTEGER PRIMARY KEY AUTOINCREMENT,title TEXT NOT NULL,done INTEGER NOT NULL); INSERT INTO tasks VALUES(3,'Прежняя',1); INSERT INTO tasks VALUES(10,'Удалённая',0); DELETE FROM tasks WHERE id=10")
+	db.Close()
+	return p
+}
+func migrated(t *testing.T) (*sql.DB, *service.Service) {
+	t.Helper()
+	db, e := repository.Open(legacyPath(t))
+	if e != nil {
+		t.Fatal(e)
+	}
+	t.Cleanup(func() { db.Close() })
+	return db, service.New(repository.New(db))
+}
+func TestI001MigrateFields(t *testing.T) {
+	p := legacyPath(t)
+	db, e := repository.Open(p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	var title, status string
+	if e = db.QueryRow("SELECT title,status FROM tasks WHERE id=3").Scan(&title, &status); e != nil {
+		t.Fatal(e)
+	}
+	if title != "Прежняя" || status != "done" || testutil.Scalar(t, db, "PRAGMA user_version") != 1 {
+		t.Fatal("migration fields")
+	}
+}
+
+func TestI002MigrateSequence(t *testing.T) {
+	p := legacyPath(t)
+	db, e := repository.Open(p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer db.Close()
+	if testutil.Scalar(t, db, "SELECT seq FROM sqlite_sequence WHERE name='tasks'") != 10 {
+		t.Fatal("sequence reset")
+	}
+}
+
+func TestI003ReopenSchema(t *testing.T) {
+	db, s := migrated(t)
+	_ = s
+	p := ""
+	if e := db.QueryRow("SELECT file FROM pragma_database_list WHERE name='main'").Scan(&p); e != nil {
+		t.Fatal(e)
+	}
+	db.Close()
+	again, e := repository.Open(p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	defer again.Close()
+	if testutil.Scalar(t, again, "SELECT count(*) FROM tasks") != 1 || testutil.Scalar(t, again, "PRAGMA user_version") != 1 {
+		t.Fatal("schema repeated")
+	}
+}
+
+func TestI004FirstOwner(t *testing.T) {
+	db, s := migrated(t)
+	u, e := s.Register(context.Background(), "Анна", "anna@example.com", "password1234")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if testutil.Scalar(t, db, "SELECT count(*) FROM tasks WHERE id=3 AND owner_id=?", u.ID) != 1 {
+		t.Fatal("owner not assigned")
+	}
+}
+
+func TestI005SecondOwner(t *testing.T) {
+	db, s := migrated(t)
+	testutil.Account(t, db, 1, "owner@example.com", "Владелец")
+	testutil.Exec(t, db, "UPDATE tasks SET owner_id=1 WHERE id=3")
+	u, e := s.Register(context.Background(), "Коллега", "other@example.com", "password1234")
+	if e != nil {
+		t.Fatal(e)
+	}
+	if testutil.Scalar(t, db, "SELECT owner_id FROM tasks WHERE id=3") != 1 || testutil.Scalar(t, db, "SELECT count(*) FROM tasks WHERE owner_id=?", u.ID) != 0 {
+		t.Fatal("ownership changed")
+	}
+}
+
+func TestI006Rollback(t *testing.T) {
+	db, _ := testutil.Fixture(t)
 	r := repository.New(db)
-	ctx := context.Background()
-	independent := testutil.Independent(t, path)
-	if n := testutil.Scalar(t, independent, "SELECT COUNT(*) FROM sqlite_sequence WHERE name='tasks'"); n != 0 {
-		t.Fatalf("sequence rows=%d", n)
-	}
-	rows, err := r.List(ctx)
-	if err != nil || rows == nil || len(rows) != 0 {
-		t.Fatalf("empty list=%#v,%v", rows, err)
-	}
-	want := model.Task{ID: 1, Title: "Отчет"}
-	got, err := r.Create(ctx, "Отчет")
-	if err != nil || got != want {
-		t.Fatalf("create=%#v,%v", got, err)
-	}
-	rows, err = r.List(ctx)
-	if err != nil || !reflect.DeepEqual(rows, []model.Task{want}) {
-		t.Fatalf("list=%#v,%v", rows, err)
-	}
-	testutil.Rows(t, independent, []model.Task{want})
-	if n := testutil.Scalar(t, independent, "SELECT COUNT(*) FROM tasks"); n != 1 {
-		t.Fatalf("count=%d", n)
-	}
-	if db.Stats().MaxOpenConnections != 1 {
-		t.Fatal("connection limit")
-	}
-	if n := testutil.Scalar(t, db, "PRAGMA busy_timeout"); n != 5000 {
-		t.Fatalf("timeout=%d", n)
-	}
-	var mode string
-	if err := db.QueryRow("PRAGMA journal_mode").Scan(&mode); err != nil || mode != "wal" {
-		t.Fatalf("journal=%q,%v", mode, err)
+	e := r.Within(context.Background(), func(u service.Unit) error {
+		if _, e := u.AddUser(model.User{Name: "a", Email: "a@b.com", PasswordHash: []byte("hash")}); e != nil {
+			return e
+		}
+		return model.ErrInput
+	})
+	if e != model.ErrInput || testutil.Scalar(t, db, "SELECT count(*) FROM users") != 0 {
+		t.Fatal("transaction committed")
 	}
 }
-func TestI02ServiceCompleteDelete(t *testing.T) {
-	db, path := testutil.Fixture(t, true)
-	check := testutil.Independent(t, path)
-	svc := service.New(repository.New(db))
-	ctx := context.Background()
-	want := model.Task{ID: 1, Title: "Отчет", Done: true}
-	for i := 0; i < 2; i++ {
-		got, err := svc.Complete(ctx, 1)
-		if got != want || err != nil {
-			t.Fatalf("complete=%#v,%v", got, err)
-		}
-		testutil.Rows(t, check, []model.Task{want})
+
+func TestI007ForeignKey(t *testing.T) {
+	db, _ := testutil.Fixture(t)
+	if _, e := db.Exec("INSERT INTO members VALUES(1,1,'member')"); e == nil {
+		t.Fatal("foreign key accepted")
 	}
-	if err := svc.Delete(ctx, 1); err != nil {
-		t.Fatal(err)
-	}
-	testutil.Rows(t, check, []model.Task{})
-	if err := svc.Delete(ctx, 1); !errors.Is(err, model.ErrNotFound) {
-		t.Fatalf("delete=%v", err)
-	}
-	testutil.Rows(t, check, []model.Task{})
 }
-func TestI07SchemaAndStorageFailures(t *testing.T) {
-	t.Run("checks", func(t *testing.T) {
-		db, _ := testutil.Fixture(t, false)
-		for _, q := range []string{
-			"INSERT INTO tasks(id,title,done) VALUES(0,'A',0)",
-			"INSERT INTO tasks(id,title,done) VALUES(2147483648,'A',0)",
-			"INSERT INTO tasks(title,done) VALUES('',0)",
-			"INSERT INTO tasks(title,done) VALUES('A',2)",
-			"INSERT INTO tasks(title,done) VALUES(NULL,0)",
-		} {
-			if _, err := db.Exec(q); err == nil {
-				t.Fatalf("CHECK accepted %s", q)
-			}
+
+func TestI008ForeignKeysEnabled(t *testing.T) {
+	db, _ := testutil.Fixture(t)
+	if n := testutil.Scalar(t, db, "PRAGMA foreign_keys"); n != 1 {
+		t.Fatal(n)
+	}
+}
+
+func TestI009ClosedTransaction(t *testing.T) {
+	db, _ := testutil.Fixture(t)
+	r := repository.New(db)
+	db.Close()
+	if e := r.Within(context.Background(), func(service.Unit) error { return nil }); e == nil {
+		t.Fatal("closed database accepted")
+	}
+}
+
+func TestI010FutureSchema(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "future.db")
+	db, e := sql.Open("sqlite3", p)
+	if e != nil {
+		t.Fatal(e)
+	}
+	testutil.Exec(t, db, "PRAGMA user_version=9")
+	db.Close()
+	if db, e := repository.Open(p); e == nil {
+		db.Close()
+		t.Fatal("future schema accepted")
+	}
+}
+
+func TestI011ConcurrentIDs(t *testing.T) {
+	db, _ := testutil.Fixture(t)
+	testutil.Account(t, db, 1, "owner@example.com", "Владелец")
+	s := service.New(repository.New(db))
+	var wg sync.WaitGroup
+	results := make(chan model.Task, 12)
+	errs := make(chan error, 12)
+	for i := 0; i < 12; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			v, e := s.SaveTask(context.Background(), 1, 0, model.TaskInput{Title: "Parallel"})
+			results <- v
+			errs <- e
+		}()
+	}
+	wg.Wait()
+	close(results)
+	close(errs)
+	for e := range errs {
+		if e != nil {
+			t.Fatal(e)
 		}
-		if _, err := db.Exec("INSERT INTO tasks(title,done) VALUES(?,0)", string(make([]byte, 101))); err == nil {
-			t.Fatal("NUL-length check must reject empty SQL length")
+	}
+	ids := map[int64]bool{}
+	for v := range results {
+		if ids[v.ID] {
+			t.Fatal("duplicate ID")
 		}
-	})
-	t.Run("autoincrement", func(t *testing.T) {
-		db, _ := testutil.Fixture(t, true)
-		r := repository.New(db)
-		ctx := context.Background()
-		if err := r.Delete(ctx, 1); err != nil {
-			t.Fatal(err)
-		}
-		got, err := r.Create(ctx, "Новая")
-		if err != nil || got.ID != 2 {
-			t.Fatalf("id=%d err=%v", got.ID, err)
-		}
-	})
-	t.Run("missing_complete", func(t *testing.T) {
-		db, _ := testutil.Fixture(t, false)
-		got, err := repository.New(db).Complete(context.Background(), 9)
-		if got != (model.Task{}) || !errors.Is(err, model.ErrNotFound) {
-			t.Fatalf("got=%#v,%v", got, err)
-		}
-	})
-	t.Run("open_failure", func(t *testing.T) {
-		root := t.TempDir()
-		if err := os.WriteFile(filepath.Join(root, "file"), []byte("x"), 0600); err != nil {
-			t.Fatal(err)
-		}
-		db, err := repository.Open(filepath.Join(root, "file", "tasks.db"))
-		if db != nil || !errors.Is(err, model.ErrStorage) {
-			t.Fatalf("open=%v,%v", db, err)
-		}
-	})
-	t.Run("drop_table", func(t *testing.T) {
-		db, _ := testutil.Fixture(t, false)
-		r := repository.New(db)
-		testutil.Exec(t, db, "DROP TABLE tasks")
-		got, err := r.Complete(context.Background(), 1)
-		if got != (model.Task{}) || !errors.Is(err, model.ErrStorage) {
-			t.Fatalf("complete=%#v,%v", got, err)
-		}
-	})
-	t.Run("rollback_update", func(t *testing.T) {
-		db, path := testutil.Fixture(t, true)
-		testutil.Exec(t, db, "CREATE TRIGGER deny_update BEFORE UPDATE ON tasks BEGIN SELECT RAISE(ABORT,'denied'); END")
-		got, err := repository.New(db).Complete(context.Background(), 1)
-		if got != (model.Task{}) || !errors.Is(err, model.ErrStorage) {
-			t.Fatalf("complete=%#v,%v", got, err)
-		}
-		testutil.Rows(t, testutil.Independent(t, path), []model.Task{{ID: 1, Title: "Отчет"}})
-	})
-	t.Run("scan_failure", func(t *testing.T) {
-		db, _ := testutil.Fixture(t, false)
-		testutil.Exec(t, db, "DROP TABLE tasks")
-		testutil.Exec(t, db, "CREATE TABLE tasks(id INTEGER, title TEXT, done TEXT)")
-		testutil.Exec(t, db, "INSERT INTO tasks VALUES(1,'A','not-bool')")
-		got, err := repository.New(db).List(context.Background())
-		if got != nil || !errors.Is(err, model.ErrStorage) {
-			t.Fatalf("list=%#v,%v", got, err)
-		}
-	})
+		ids[v.ID] = true
+	}
+	if len(ids) != 12 || testutil.Scalar(t, db, "SELECT count(*) FROM tasks") != 12 {
+		t.Fatal("lost row")
+	}
+}
+
+func TestI012RemovalRollback(t *testing.T) {
+	db, _ := testutil.Fixture(t)
+	testutil.Account(t, db, 1, "owner@example.com", "Владелец")
+	testutil.Account(t, db, 2, "member@example.com", "Участник")
+	testutil.Exec(t, db, `INSERT INTO projects VALUES(1,'Запуск',1);INSERT INTO members VALUES(1,1,'owner'),(1,2,'member');INSERT INTO tasks(owner_id,project_id,assignee_id,title,created_at,updated_at) VALUES(1,1,2,'Общая','2026-12-01T10:00:00Z','2026-12-01T10:00:00Z');CREATE TRIGGER reject_member BEFORE DELETE ON members BEGIN SELECT RAISE(ABORT,'test failure');END;`)
+	s := service.New(repository.New(db))
+	if e := s.RemoveMember(context.Background(), 1, 1, 2); e == nil {
+		t.Fatal("trigger ignored")
+	}
+	if testutil.Scalar(t, db, "SELECT assignee_id FROM tasks WHERE id=1") != 2 || testutil.Scalar(t, db, "SELECT count(*) FROM members WHERE user_id=2") != 1 {
+		t.Fatal("partial write")
+	}
 }

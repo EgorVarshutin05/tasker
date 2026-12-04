@@ -1,0 +1,30 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric}
+\definecolor{ink}{HTML}{243128}
+\definecolor{accent}{HTML}{24694E}
+\definecolor{soft}{HTML}{EAF3ED}
+\tikzset{box/.style={draw=accent,rounded corners=3pt,fill=soft,text=ink,align=center,minimum height=12mm,text width=34mm,font=\sffamily\small}, edge/.style={-{Stealth[length=2.3mm]},thick,draw=accent}, label/.style={font=\sffamily\scriptsize,text=ink,fill=white,inner sep=2pt}}
+\begin{document}
+\shorthandoff{"}
+\begin{tikzpicture}
+
+\node[box] (in) {Изменяющий\\HTTP-запрос};
+\node[box,right=12mm of in] (csrf) {Проверка CSRF,\\JSON и сессии};
+\node[box,right=12mm of csrf] (rules) {Валидация полей\\в service};
+\node[box,below=16mm of rules] (begin) {Repository.Within\\BEGIN};
+\node[box,left=12mm of begin] (rights) {Проверка доступа\\и запись через Unit};
+\node[box,left=12mm of rights] (decision) {Результат\\операции};
+\node[box,below=18mm of rights] (commit) {Нет ошибки\\COMMIT};
+\node[box,left=12mm of commit,fill=white] (rollback) {Есть ошибка\\ROLLBACK};
+\node[box,right=12mm of commit] (out) {HTTP-код\\и JSON-ответ};
+\draw[edge] (in)--(csrf);\draw[edge] (csrf)--(rules);\draw[edge] (rules)--(begin);
+\draw[edge] (begin)--(rights);\draw[edge] (rights)--(decision);
+\draw[edge] (decision.south)--(rollback.north);
+\draw[edge] (decision.south east) -- ++(3mm,-6mm) |- (commit.west);
+\draw[edge] (commit)--(out);\draw[edge] (rollback.south)-- ++(0,-8mm)-|(out.south);
+\node[font=\sffamily\scriptsize,align=left,below=16mm of commit,text width=145mm] {До BEGIN отклоняются недопустимые поля и неаутентифицированные запросы. Проверка роли и запись используют одну транзакцию. Ошибка может возникнуть также при BEGIN или COMMIT; клиент получает 500/storage без текста драйвера.};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,2873 @@
+{
+  "scope": "Explicit if/conditional-for decisions and switch case/default outcomes. Range-loop iteration and MC/DC are not measured.",
+  "covered": 290,
+  "total": 327,
+  "percent": 88.68501529051987,
+  "service_covered": 113,
+  "service_total": 118,
+  "service_percent": 95.76271186440678,
+  "branches": [
+    {
+      "id": "internal/service/service.go:53:if",
+      "file": "internal/service/service.go",
+      "line": 53,
+      "function": "email",
+      "kind": "if",
+      "condition": "err != nil || a.Address != v || len(v) > 254",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:63:if",
+      "file": "internal/service/service.go",
+      "line": 63,
+      "function": "Authenticate",
+      "kind": "if",
+      "condition": "len(token) != 64",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:67:if",
+      "file": "internal/service/service.go",
+      "line": 67,
+      "function": "Authenticate",
+      "kind": "if",
+      "condition": "errors.Is(err, model.ErrNotFound)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:75:if",
+      "file": "internal/service/service.go",
+      "line": 75,
+      "function": "Register",
+      "kind": "if",
+      "condition": "err != nil || !text(name, 1, 80) || len(password) < 10 || len(password) > 72 || !utf8.ValidString(password)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:79:if",
+      "file": "internal/service/service.go",
+      "line": 79,
+      "function": "Register",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/service/service.go:84:if",
+      "file": "internal/service/service.go",
+      "line": 84,
+      "function": "Register",
+      "kind": "if",
+      "condition": "e == nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:87:if",
+      "file": "internal/service/service.go",
+      "line": 87,
+      "function": "Register",
+      "kind": "if",
+      "condition": "!errors.Is(e, model.ErrNotFound)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:101:if",
+      "file": "internal/service/service.go",
+      "line": 101,
+      "function": "Login",
+      "kind": "if",
+      "condition": "err != nil && !errors.Is(err, model.ErrNotFound)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:105:if",
+      "file": "internal/service/service.go",
+      "line": 105,
+      "function": "Login",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:108:if",
+      "file": "internal/service/service.go",
+      "line": 108,
+      "function": "Login",
+      "kind": "if",
+      "condition": "bcrypt.CompareHashAndPassword(hash, []byte(password)) != nil || err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:112:if",
+      "file": "internal/service/service.go",
+      "line": 112,
+      "function": "Login",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/service/service.go:124:if",
+      "file": "internal/service/service.go",
+      "line": 124,
+      "function": "role",
+      "kind": "if",
+      "condition": "errors.Is(err, model.ErrNotFound)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:127:if",
+      "file": "internal/service/service.go",
+      "line": 127,
+      "function": "role",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:130:if",
+      "file": "internal/service/service.go",
+      "line": 130,
+      "function": "role",
+      "kind": "if",
+      "condition": "owner && r != \"owner\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:136:if",
+      "file": "internal/service/service.go",
+      "line": 136,
+      "function": "access",
+      "kind": "if",
+      "condition": "t.ProjectID != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:139:if",
+      "file": "internal/service/service.go",
+      "line": 139,
+      "function": "access",
+      "kind": "if",
+      "condition": "t.OwnerID != uid",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:145:if",
+      "file": "internal/service/service.go",
+      "line": 145,
+      "function": "date",
+      "kind": "if",
+      "condition": "v == \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:153:if",
+      "file": "internal/service/service.go",
+      "line": 153,
+      "function": "oneOf",
+      "kind": "if",
+      "condition": "v == x",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:162:if",
+      "file": "internal/service/service.go",
+      "line": 162,
+      "function": "ValidateTask",
+      "kind": "if",
+      "condition": "v.Status == \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:165:if",
+      "file": "internal/service/service.go",
+      "line": 165,
+      "function": "ValidateTask",
+      "kind": "if",
+      "condition": "v.Priority == \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:168:if",
+      "file": "internal/service/service.go",
+      "line": 168,
+      "function": "ValidateTask",
+      "kind": "if",
+      "condition": "!text(v.Title, 1, 100) || !text(v.Description, 0, 5000) || !oneOf(v.Status, \"new\", \"in_progress\", \"done\") || !oneOf(v.Priority, \"low\", \"medium\", \"high\") || !date(v.DueDate)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:171:if",
+      "file": "internal/service/service.go",
+      "line": 171,
+      "function": "ValidateTask",
+      "kind": "if",
+      "condition": "v.ProjectID != nil && *v.ProjectID < 1 || v.AssigneeID != nil && *v.AssigneeID < 1",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:182:if",
+      "file": "internal/service/service.go",
+      "line": 182,
+      "function": "assignee",
+      "kind": "if",
+      "condition": "v.AssigneeID == nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:185:if",
+      "file": "internal/service/service.go",
+      "line": 185,
+      "function": "assignee",
+      "kind": "if",
+      "condition": "v.ProjectID == nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:186:if",
+      "file": "internal/service/service.go",
+      "line": 186,
+      "function": "assignee",
+      "kind": "if",
+      "condition": "*v.AssigneeID != uid",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:191:if",
+      "file": "internal/service/service.go",
+      "line": 191,
+      "function": "assignee",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:192:if",
+      "file": "internal/service/service.go",
+      "line": 192,
+      "function": "assignee",
+      "kind": "if",
+      "condition": "errors.Is(err, model.ErrNotFound)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true"
+      ],
+      "missing": [
+        "false"
+      ]
+    },
+    {
+      "id": "internal/service/service.go:200:if",
+      "file": "internal/service/service.go",
+      "line": 200,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:205:if",
+      "file": "internal/service/service.go",
+      "line": 205,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "id == 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:207:if",
+      "file": "internal/service/service.go",
+      "line": 207,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "in.ProjectID != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:208:if",
+      "file": "internal/service/service.go",
+      "line": 208,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:215:if",
+      "file": "internal/service/service.go",
+      "line": 215,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:218:if",
+      "file": "internal/service/service.go",
+      "line": 218,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:221:if",
+      "file": "internal/service/service.go",
+      "line": 221,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "(v.ProjectID == nil) != (in.ProjectID == nil) || v.ProjectID != nil && *v.ProjectID != *in.ProjectID",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:224:if",
+      "file": "internal/service/service.go",
+      "line": 224,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "!Transition(v.Status, in.Status)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/service/service.go:228:if",
+      "file": "internal/service/service.go",
+      "line": 228,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:248:if",
+      "file": "internal/service/service.go",
+      "line": 248,
+      "function": "Task",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:258:if",
+      "file": "internal/service/service.go",
+      "line": 258,
+      "function": "DeleteTask",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:261:if",
+      "file": "internal/service/service.go",
+      "line": 261,
+      "function": "DeleteTask",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:268:if",
+      "file": "internal/service/service.go",
+      "line": 268,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.Page == 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:271:if",
+      "file": "internal/service/service.go",
+      "line": 271,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.Limit == 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:274:if",
+      "file": "internal/service/service.go",
+      "line": 274,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.Sort == \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:277:if",
+      "file": "internal/service/service.go",
+      "line": 277,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.Direction == \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:280:if",
+      "file": "internal/service/service.go",
+      "line": 280,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.Page < 1 || f.Page > 1000000 || f.Limit < 1 || f.Limit > 100 || f.ProjectID < 0 || f.ProjectID > 0 && f.Personal || !text(f.Query, 0, 100) || !date(f.DueAfter) || !date(f.DueBefore) || f.DueAfter != \"\" && f.DueBefore != \"\" && f.DueAfter > f.DueBefore || !oneOf(f.Sort, \"id\", \"created_at\", \"updated_at\", \"due_date\", \"priority\") || !oneOf(f.Direction, \"asc\", \"desc\") || f.Status != \"\" && !oneOf(f.Status, \"new\", \"in_progress\", \"done\") || f.Priority != \"\" && !oneOf(f.Priority, \"low\", \"medium\", \"high\")",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:284:if",
+      "file": "internal/service/service.go",
+      "line": 284,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.ProjectID > 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:285:if",
+      "file": "internal/service/service.go",
+      "line": 285,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:301:if",
+      "file": "internal/service/service.go",
+      "line": 301,
+      "function": "CreateProject",
+      "kind": "if",
+      "condition": "!text(name, 1, 100)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:309:if",
+      "file": "internal/service/service.go",
+      "line": 309,
+      "function": "Members",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:320:if",
+      "file": "internal/service/service.go",
+      "line": 320,
+      "function": "AddMember",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:324:if",
+      "file": "internal/service/service.go",
+      "line": 324,
+      "function": "AddMember",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:328:if",
+      "file": "internal/service/service.go",
+      "line": 328,
+      "function": "AddMember",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:336:if",
+      "file": "internal/service/service.go",
+      "line": 336,
+      "function": "RemoveMember",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:340:if",
+      "file": "internal/service/service.go",
+      "line": 340,
+      "function": "RemoveMember",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/service/service.go:343:if",
+      "file": "internal/service/service.go",
+      "line": 343,
+      "function": "RemoveMember",
+      "kind": "if",
+      "condition": "p.OwnerID == memberID",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:352:if",
+      "file": "internal/service/service.go",
+      "line": 352,
+      "function": "Comments",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:355:if",
+      "file": "internal/service/service.go",
+      "line": 355,
+      "function": "Comments",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:365:if",
+      "file": "internal/service/service.go",
+      "line": 365,
+      "function": "AddComment",
+      "kind": "if",
+      "condition": "!text(body, 1, 2000)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:370:if",
+      "file": "internal/service/service.go",
+      "line": 370,
+      "function": "AddComment",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/service/service.go:373:if",
+      "file": "internal/service/service.go",
+      "line": 373,
+      "function": "AddComment",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:21:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 21,
+      "function": "Open",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:26:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 26,
+      "function": "Open",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:31:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 31,
+      "function": "Open",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:39:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 39,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:44:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 44,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:47:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 47,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "version > 1",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:50:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 50,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "version == 1",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:54:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 54,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:57:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 57,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "legacy == 1",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:58:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 58,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:75:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 75,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:78:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 78,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "legacy == 1",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:80:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 80,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:83:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 83,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:86:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 86,
+      "function": "migrate",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:101:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 101,
+      "function": "Within",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:105:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 105,
+      "function": "Within",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:111:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 111,
+      "function": "found",
+      "kind": "if",
+      "condition": "errors.Is(err, sql.ErrNoRows)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:123:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 123,
+      "function": "AddUser",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:127:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 127,
+      "function": "AddUser",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:131:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 131,
+      "function": "AddUser",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:134:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 134,
+      "function": "AddUser",
+      "kind": "if",
+      "condition": "n == 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:140:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 140,
+      "function": "AddSession",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:157:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 157,
+      "function": "Projects",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:162:for",
+      "file": "internal/repository/sqlite.go",
+      "line": 162,
+      "function": "Projects",
+      "kind": "for",
+      "condition": "rows.Next()",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:164:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 164,
+      "function": "Projects",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:184:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 184,
+      "function": "AddProject",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:188:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 188,
+      "function": "AddProject",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:192:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 192,
+      "function": "AddProject",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:200:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 200,
+      "function": "Members",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:205:for",
+      "file": "internal/repository/sqlite.go",
+      "line": 205,
+      "function": "Members",
+      "kind": "for",
+      "condition": "rows.Next()",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:207:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 207,
+      "function": "Members",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:219:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 219,
+      "function": "RemoveMember",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:226:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 226,
+      "function": "affected",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:230:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 230,
+      "function": "affected",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:233:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 233,
+      "function": "affected",
+      "kind": "if",
+      "condition": "n == 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:252:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 252,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "v.ID == 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:254:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 254,
+      "function": "SaveTask",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:270:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 270,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.Personal",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:273:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 273,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.ProjectID > 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:277:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 277,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.Query != \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:282:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 282,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "p.value != \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:283:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 283,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "strings.HasPrefix(p.col, \"due_date\")",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:293:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 293,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:298:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 298,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "order == \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:302:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 302,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "f.Direction == \"desc\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:307:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 307,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:311:for",
+      "file": "internal/repository/sqlite.go",
+      "line": 311,
+      "function": "Tasks",
+      "kind": "for",
+      "condition": "rows.Next()",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:313:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 313,
+      "function": "Tasks",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:322:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 322,
+      "function": "Comments",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:327:for",
+      "file": "internal/repository/sqlite.go",
+      "line": 327,
+      "function": "Comments",
+      "kind": "for",
+      "condition": "rows.Next()",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/repository/sqlite.go:329:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 329,
+      "function": "Comments",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/repository/sqlite.go:338:if",
+      "file": "internal/repository/sqlite.go",
+      "line": 338,
+      "function": "AddComment",
+      "kind": "if",
+      "condition": "err != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/handler/handler.go:65:if",
+      "file": "internal/handler/handler.go",
+      "line": 65,
+      "function": "ServeHTTP",
+      "kind": "if",
+      "condition": "r.Method != \"GET\" && r.Method != \"HEAD\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:66:if",
+      "file": "internal/handler/handler.go",
+      "line": 66,
+      "function": "ServeHTTP",
+      "kind": "if",
+      "condition": "r.Header.Get(\"X-CSRF-Protection\") != \"1\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:70:if",
+      "file": "internal/handler/handler.go",
+      "line": 70,
+      "function": "ServeHTTP",
+      "kind": "if",
+      "condition": "origin != \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:73:if",
+      "file": "internal/handler/handler.go",
+      "line": 73,
+      "function": "ServeHTTP",
+      "kind": "if",
+      "condition": "r.TLS != nil || h.secure",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "false"
+      ],
+      "missing": [
+        "true"
+      ]
+    },
+    {
+      "id": "internal/handler/handler.go:76:if",
+      "file": "internal/handler/handler.go",
+      "line": 76,
+      "function": "ServeHTTP",
+      "kind": "if",
+      "condition": "e != nil || u.Host != r.Host || u.Scheme != scheme",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true"
+      ],
+      "missing": [
+        "false"
+      ]
+    },
+    {
+      "id": "internal/handler/handler.go:87:if",
+      "file": "internal/handler/handler.go",
+      "line": 87,
+      "function": "writeJSON",
+      "kind": "if",
+      "condition": "status != 204",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:94:case-0",
+      "file": "internal/handler/handler.go",
+      "line": 94,
+      "function": "failure",
+      "kind": "switch",
+      "condition": "errors.Is(err, model.ErrInput)",
+      "outcomes": [
+        "taken"
+      ],
+      "executed": [
+        "taken"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:96:case-1",
+      "file": "internal/handler/handler.go",
+      "line": 96,
+      "function": "failure",
+      "kind": "switch",
+      "condition": "errors.Is(err, model.ErrAuth)",
+      "outcomes": [
+        "taken"
+      ],
+      "executed": [
+        "taken"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:98:case-2",
+      "file": "internal/handler/handler.go",
+      "line": 98,
+      "function": "failure",
+      "kind": "switch",
+      "condition": "errors.Is(err, model.ErrForbidden)",
+      "outcomes": [
+        "taken"
+      ],
+      "executed": [
+        "taken"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:100:case-3",
+      "file": "internal/handler/handler.go",
+      "line": 100,
+      "function": "failure",
+      "kind": "switch",
+      "condition": "errors.Is(err, model.ErrNotFound)",
+      "outcomes": [
+        "taken"
+      ],
+      "executed": [
+        "taken"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:102:case-4",
+      "file": "internal/handler/handler.go",
+      "line": 102,
+      "function": "failure",
+      "kind": "switch",
+      "condition": "errors.Is(err, model.ErrConflict)",
+      "outcomes": [
+        "taken"
+      ],
+      "executed": [
+        "taken"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:104:case-5",
+      "file": "internal/handler/handler.go",
+      "line": 104,
+      "function": "failure",
+      "kind": "switch",
+      "condition": "errors.Is(err, model.ErrTransition)",
+      "outcomes": [
+        "taken"
+      ],
+      "executed": [],
+      "missing": [
+        "taken"
+      ]
+    },
+    {
+      "id": "internal/handler/handler.go:106:default",
+      "file": "internal/handler/handler.go",
+      "line": 106,
+      "function": "failure",
+      "kind": "switch",
+      "condition": "",
+      "outcomes": [
+        "taken"
+      ],
+      "executed": [
+        "taken"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:113:if",
+      "file": "internal/handler/handler.go",
+      "line": 113,
+      "function": "decode",
+      "kind": "if",
+      "condition": "e != nil || media != \"application/json\" || len(params) > 1 || len(params) == 1 && !strings.EqualFold(params[\"charset\"], \"utf-8\")",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:118:if",
+      "file": "internal/handler/handler.go",
+      "line": 118,
+      "function": "decode",
+      "kind": "if",
+      "condition": "err != nil || !utf8.Valid(raw)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:124:if",
+      "file": "internal/handler/handler.go",
+      "line": 124,
+      "function": "decode",
+      "kind": "if",
+      "condition": "d.Decode(v) != nil || d.Decode(&struct{}{}) != io.EOF",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:132:if",
+      "file": "internal/handler/handler.go",
+      "line": 132,
+      "function": "token",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:139:if",
+      "file": "internal/handler/handler.go",
+      "line": 139,
+      "function": "cookie",
+      "kind": "if",
+      "condition": "value == \"\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:148:if",
+      "file": "internal/handler/handler.go",
+      "line": 148,
+      "function": "auth",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:161:if",
+      "file": "internal/handler/handler.go",
+      "line": 161,
+      "function": "register",
+      "kind": "if",
+      "condition": "!decode(w, r, &in)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:165:if",
+      "file": "internal/handler/handler.go",
+      "line": 165,
+      "function": "register",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:176:if",
+      "file": "internal/handler/handler.go",
+      "line": 176,
+      "function": "login",
+      "kind": "if",
+      "condition": "!decode(w, r, &in)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:180:if",
+      "file": "internal/handler/handler.go",
+      "line": 180,
+      "function": "login",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:188:if",
+      "file": "internal/handler/handler.go",
+      "line": 188,
+      "function": "logout",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:199:if",
+      "file": "internal/handler/handler.go",
+      "line": 199,
+      "function": "id",
+      "kind": "if",
+      "condition": "e != nil || n < 1 || strconv.FormatInt(n, 10) != raw",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:213:if",
+      "file": "internal/handler/handler.go",
+      "line": 213,
+      "function": "tasks",
+      "kind": "if",
+      "condition": "q.Has(p.k)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:215:if",
+      "file": "internal/handler/handler.go",
+      "line": 215,
+      "function": "tasks",
+      "kind": "if",
+      "condition": "e != nil || *p.dst < 1",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:221:if",
+      "file": "internal/handler/handler.go",
+      "line": 221,
+      "function": "tasks",
+      "kind": "if",
+      "condition": "p == \"personal\"",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:223:if",
+      "file": "internal/handler/handler.go",
+      "line": 223,
+      "function": "tasks",
+      "kind": "if",
+      "condition": "q.Has(\"project_id\")",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:225:if",
+      "file": "internal/handler/handler.go",
+      "line": 225,
+      "function": "tasks",
+      "kind": "if",
+      "condition": "e != nil || f.ProjectID < 1",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:231:if",
+      "file": "internal/handler/handler.go",
+      "line": 231,
+      "function": "tasks",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:242:if",
+      "file": "internal/handler/handler.go",
+      "line": 242,
+      "function": "updateTask",
+      "kind": "if",
+      "condition": "ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:248:if",
+      "file": "internal/handler/handler.go",
+      "line": 248,
+      "function": "saveTask",
+      "kind": "if",
+      "condition": "!decode(w, r, &in)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:252:if",
+      "file": "internal/handler/handler.go",
+      "line": 252,
+      "function": "saveTask",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:257:if",
+      "file": "internal/handler/handler.go",
+      "line": 257,
+      "function": "saveTask",
+      "kind": "if",
+      "condition": "n == 0",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:264:if",
+      "file": "internal/handler/handler.go",
+      "line": 264,
+      "function": "task",
+      "kind": "if",
+      "condition": "!ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:268:if",
+      "file": "internal/handler/handler.go",
+      "line": 268,
+      "function": "task",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:276:if",
+      "file": "internal/handler/handler.go",
+      "line": 276,
+      "function": "deleteTask",
+      "kind": "if",
+      "condition": "!ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:279:if",
+      "file": "internal/handler/handler.go",
+      "line": 279,
+      "function": "deleteTask",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:287:if",
+      "file": "internal/handler/handler.go",
+      "line": 287,
+      "function": "projects",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:297:if",
+      "file": "internal/handler/handler.go",
+      "line": 297,
+      "function": "createProject",
+      "kind": "if",
+      "condition": "!decode(w, r, &in)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:301:if",
+      "file": "internal/handler/handler.go",
+      "line": 301,
+      "function": "createProject",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:309:if",
+      "file": "internal/handler/handler.go",
+      "line": 309,
+      "function": "members",
+      "kind": "if",
+      "condition": "!ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:313:if",
+      "file": "internal/handler/handler.go",
+      "line": 313,
+      "function": "members",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:321:if",
+      "file": "internal/handler/handler.go",
+      "line": 321,
+      "function": "addMember",
+      "kind": "if",
+      "condition": "!ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:327:if",
+      "file": "internal/handler/handler.go",
+      "line": 327,
+      "function": "addMember",
+      "kind": "if",
+      "condition": "!decode(w, r, &in)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:330:if",
+      "file": "internal/handler/handler.go",
+      "line": 330,
+      "function": "addMember",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:338:if",
+      "file": "internal/handler/handler.go",
+      "line": 338,
+      "function": "removeMember",
+      "kind": "if",
+      "condition": "!ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:342:if",
+      "file": "internal/handler/handler.go",
+      "line": 342,
+      "function": "removeMember",
+      "kind": "if",
+      "condition": "!ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:345:if",
+      "file": "internal/handler/handler.go",
+      "line": 345,
+      "function": "removeMember",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:353:if",
+      "file": "internal/handler/handler.go",
+      "line": 353,
+      "function": "comments",
+      "kind": "if",
+      "condition": "!ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:357:if",
+      "file": "internal/handler/handler.go",
+      "line": 357,
+      "function": "comments",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:365:if",
+      "file": "internal/handler/handler.go",
+      "line": 365,
+      "function": "addComment",
+      "kind": "if",
+      "condition": "!ok",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:371:if",
+      "file": "internal/handler/handler.go",
+      "line": 371,
+      "function": "addComment",
+      "kind": "if",
+      "condition": "!decode(w, r, &in)",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    },
+    {
+      "id": "internal/handler/handler.go:375:if",
+      "file": "internal/handler/handler.go",
+      "line": 375,
+      "function": "addComment",
+      "kind": "if",
+      "condition": "e != nil",
+      "outcomes": [
+        "true",
+        "false"
+      ],
+      "executed": [
+        "true",
+        "false"
+      ],
+      "missing": []
+    }
+  ],
+  "passed": true
+}

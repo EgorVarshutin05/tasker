@@ -1,0 +1,1411 @@
+{
+  "config": {
+    "configFile": "/home/egor/Рабочий стол/Golang/pet-project/tasker/tasks-testing-project/e2e/playwright.config.ts",
+    "rootDir": "/home/egor/Рабочий стол/Golang/pet-project/tasker/tasks-testing-project/e2e",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never",
+          "outputFolder": "playwright-report"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "test-results/junit.xml"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/home/egor/Рабочий стол/Golang/pet-project/tasker/tasks-testing-project/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/egor/Рабочий стол/Golang/pet-project/tasker/tasks-testing-project/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "tests.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "tests.spec.ts",
+      "file": "tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "A001 Регистрация в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 599,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:05.309Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-69ada7da3fbaafd8ff91",
+          "file": "tests.spec.ts",
+          "line": 171,
+          "column": 1
+        },
+        {
+          "title": "A002 Вход в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 375,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:05.980Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-3bf000c271936b71209b",
+          "file": "tests.spec.ts",
+          "line": 181,
+          "column": 1
+        },
+        {
+          "title": "A003 Неверный пароль в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 378,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:06.370Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-f8f87c826ca9c9f1f2aa",
+          "file": "tests.spec.ts",
+          "line": 190,
+          "column": 1
+        },
+        {
+          "title": "A004 Выход в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:06.761Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-f54539f16dd832487d34",
+          "file": "tests.spec.ts",
+          "line": 199,
+          "column": 1
+        },
+        {
+          "title": "A005 Создание задачи в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 470,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:07.131Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-d80a6efee3612fd145a6",
+          "file": "tests.spec.ts",
+          "line": 205,
+          "column": 1
+        },
+        {
+          "title": "A006 Название из пробелов в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 406,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:07.612Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-17337ae249dd2baddf90",
+          "file": "tests.spec.ts",
+          "line": 216,
+          "column": 1
+        },
+        {
+          "title": "A007 Редактирование названия",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 412,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:08.028Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-37103acf9a9951bc0592",
+          "file": "tests.spec.ts",
+          "line": 224,
+          "column": 1
+        },
+        {
+          "title": "A008 Завершение задачи",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:08.450Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-2473fd8566ee15d2778b",
+          "file": "tests.spec.ts",
+          "line": 232,
+          "column": 1
+        },
+        {
+          "title": "A009 Повторное открытие задачи",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 349,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:08.816Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-e6146db8c0a2d39acb78",
+          "file": "tests.spec.ts",
+          "line": 238,
+          "column": 1
+        },
+        {
+          "title": "A010 Пустой список в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 332,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:09.176Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-82a0c0b08e7920613bb8",
+          "file": "tests.spec.ts",
+          "line": 244,
+          "column": 1
+        },
+        {
+          "title": "A011 Первая страница списка",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 761,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:09.520Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-854dedfbf127adfb9aae",
+          "file": "tests.spec.ts",
+          "line": 250,
+          "column": 1
+        },
+        {
+          "title": "A012 Вторая страница списка",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 772,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:10.293Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-2afae97e8f3a6e50e397",
+          "file": "tests.spec.ts",
+          "line": 255,
+          "column": 1
+        },
+        {
+          "title": "A013 Фильтр приоритета в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1118,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:11.077Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-c4ddf9e6959e42aba467",
+          "file": "tests.spec.ts",
+          "line": 261,
+          "column": 1
+        },
+        {
+          "title": "A014 Поиск без совпадений в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1101,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:12.207Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-6dcbedd190646fee52e1",
+          "file": "tests.spec.ts",
+          "line": 267,
+          "column": 1
+        },
+        {
+          "title": "A015 Сброс фильтров",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1149,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:13.320Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-67cc7f0ae8562ed94535",
+          "file": "tests.spec.ts",
+          "line": 272,
+          "column": 1
+        },
+        {
+          "title": "A016 Сессия после перезапуска",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 434,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:14.482Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-4c5a638062e84147c775",
+          "file": "tests.spec.ts",
+          "line": 280,
+          "column": 1
+        },
+        {
+          "title": "A017 Задача после перезапуска",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 452,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:14.926Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-11acbfbf7569c4de064d",
+          "file": "tests.spec.ts",
+          "line": 288,
+          "column": 1
+        },
+        {
+          "title": "A018 Создание проекта в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 376,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:15.390Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-727263fcbd88cfe45648",
+          "file": "tests.spec.ts",
+          "line": 295,
+          "column": 1
+        },
+        {
+          "title": "A019 Добавление участника в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 472,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:15.777Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-f04ac67ec6667bb48a16",
+          "file": "tests.spec.ts",
+          "line": 303,
+          "column": 1
+        },
+        {
+          "title": "A020 Удаление участника в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 524,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:16.259Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-9d004c877713903300cb",
+          "file": "tests.spec.ts",
+          "line": 310,
+          "column": 1
+        },
+        {
+          "title": "A021 Участник не видит управление командой",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 420,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:16.793Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-1b8a0114b2e2a35765af",
+          "file": "tests.spec.ts",
+          "line": 318,
+          "column": 1
+        },
+        {
+          "title": "A022 Назначение исполнителя в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 507,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:17.223Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-c2313dbfad6ffe5fd8f1",
+          "file": "tests.spec.ts",
+          "line": 324,
+          "column": 1
+        },
+        {
+          "title": "A023 Добавление комментария в интерфейсе",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 523,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:17.741Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-c78ebde8ff01a6ffb5d8",
+          "file": "tests.spec.ts",
+          "line": 332,
+          "column": 1
+        },
+        {
+          "title": "A024 Чтение комментария коллеги",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 462,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:18.273Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-d7587733bea9a3f14c81",
+          "file": "tests.spec.ts",
+          "line": 340,
+          "column": 1
+        },
+        {
+          "title": "A025 Отмена удаления",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 431,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:18.746Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-4c02623ce5c22be720cc",
+          "file": "tests.spec.ts",
+          "line": 352,
+          "column": 1
+        },
+        {
+          "title": "A026 Подтверждение удаления",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 442,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:19.188Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-4bef38294189a2e9b2dc",
+          "file": "tests.spec.ts",
+          "line": 358,
+          "column": 1
+        },
+        {
+          "title": "A027 Сообщение об отказе хранения",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 392,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:19.640Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-07753bc947cd1c9ea896",
+          "file": "tests.spec.ts",
+          "line": 364,
+          "column": 1
+        },
+        {
+          "title": "A028 Мобильная раскладка",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 386,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:20.043Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-35bb2416669c31aae630",
+          "file": "tests.spec.ts",
+          "line": 374,
+          "column": 1
+        },
+        {
+          "title": "A029 Открытие формы клавиатурой",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 299,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:20.439Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-51754605532d0256374c",
+          "file": "tests.spec.ts",
+          "line": 382,
+          "column": 1
+        },
+        {
+          "title": "A030 Закрытие формы клавиатурой",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 322,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:20.748Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-6d2d0cb3955c6106bcb7",
+          "file": "tests.spec.ts",
+          "line": 388,
+          "column": 1
+        },
+        {
+          "title": "S041 XSS при добавлении задачи",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 376,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:21.080Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-dc8e46a36024849391be",
+          "file": "tests.spec.ts",
+          "line": 394,
+          "column": 1
+        },
+        {
+          "title": "S042 XSS при чтении сохранённой задачи",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 322,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:21.465Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-89d9d16a5d68d4f2aae5",
+          "file": "tests.spec.ts",
+          "line": 404,
+          "column": 1
+        },
+        {
+          "title": "S043 XSS в комментарии",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 502,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-04T16:24:21.798Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-version",
+                      "contentType": "application/json",
+                      "body": "eyJ2ZXJzaW9uIjoiMTMzLjAuNjk0My4xNiIsImV4ZWN1dGFibGVPdmVycmlkZSI6Ii9ob21lL2Vnb3IvLmNhY2hlL21zLXBsYXl3cmlnaHQvY2hyb21pdW1faGVhZGxlc3Nfc2hlbGwtMTE1NS9jaHJvbWUtbGludXgvaGVhZGxlc3Nfc2hlbGwifQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "292e21d96a3a4afcf952-814ac2db75738ee37335",
+          "file": "tests.spec.ts",
+          "line": 413,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-04T16:24:04.495Z",
+    "duration": 17852.323,
+    "expected": 33,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

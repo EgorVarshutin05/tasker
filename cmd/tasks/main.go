@@ -29,7 +29,7 @@ func main() {
 	defer db.Close()
 	server := &http.Server{
 		Addr:              env("ADDR", "127.0.0.1:8080"),
-		Handler:           handler.New(service.New(repository.New(db))),
+		Handler:           handler.New(service.New(repository.New(db)), env("COOKIE_SECURE", "false") == "true"),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,

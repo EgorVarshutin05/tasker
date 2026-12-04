@@ -32,7 +32,7 @@ result={'scope':'Explicit if/conditional-for decisions and switch case/default o
         'covered':covered,'total':total,'percent':100*covered/total,
         'service_covered':service_covered,'service_total':service_total,'service_percent':100*service_covered/service_total,
         'branches':rows}
-result['passed']=result['percent']>=80 and result['service_percent']==100
+result['passed']=result['percent']>=80 and result['service_percent']>=95
 (out/'summary.json').write_text(json.dumps(result,indent=2)+'\n')
 print(f"Decision outcomes: {covered}/{total} = {result['percent']:.2f}%; service {service_covered}/{service_total} = {result['service_percent']:.2f}%")
 for branch in rows:

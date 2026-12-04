@@ -1,0 +1,25 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric}
+\definecolor{ink}{HTML}{243128}
+\definecolor{accent}{HTML}{24694E}
+\definecolor{soft}{HTML}{EAF3ED}
+\tikzset{box/.style={draw=accent,rounded corners=3pt,fill=soft,text=ink,align=center,minimum height=12mm,text width=34mm,font=\sffamily\small}, edge/.style={-{Stealth[length=2.3mm]},thick,draw=accent}, label/.style={font=\sffamily\scriptsize,text=ink,fill=white,inner sep=2pt}}
+\begin{document}
+\shorthandoff{"}
+\begin{tikzpicture}
+
+\node[box,text width=110mm] (prepare) {1. Подготовка: инструменты, новая фикстура, сборка и vet};
+\node[box,text width=110mm,below=7mm of prepare] (unit) {2. U: один вызов и один класс данных; заглушки Repository / Unit};
+\node[box,text width=110mm,below=7mm of unit] (repo) {3. I001--I012: миграция, SQL, транзакции, хранение};
+\node[box,text width=110mm,below=7mm of repo] (http) {4. HTTP: один метод + путь + случай на отдельной фикстуре};
+\node[box,text width=110mm,below=7mm of http] (security) {5. Безопасность HTTP, -race и пороги покрытия};
+\node[box,text width=110mm,below=7mm of security] (browser) {6. A и S04: одно действие пользователя и связанный результат};
+\node[box,text width=110mm,below=7mm of browser] (load) {7. S01 и S02: отдельные сценарии k6 и SQL-сверка};
+\node[box,text width=110mm,below=7mm of load] (report) {8. Журналы, дефекты, повтор затронутых случаев, приёмка};
+\draw[edge] (prepare)--(unit);\draw[edge] (unit)--(repo);\draw[edge] (repo)--(http);\draw[edge] (http)--(security);\draw[edge] (security)--(browser);\draw[edge] (browser)--(load);\draw[edge] (load)--(report);
+\node[font=\sffamily\scriptsize,align=left,below=8mm of report,text width=110mm] {Переход после выполнения критериев этапа. При блокирующем дефекте: записать ID, остановить зависимые этапы, устранить причину, создать новую фикстуру и повторить затронутые случаи.};
+\end{tikzpicture}
+\end{document}

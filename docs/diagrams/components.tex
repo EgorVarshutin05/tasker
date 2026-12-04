@@ -1,0 +1,31 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english,russian]{babel}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric}
+\definecolor{ink}{HTML}{243128}
+\definecolor{accent}{HTML}{24694E}
+\definecolor{soft}{HTML}{EAF3ED}
+\tikzset{box/.style={draw=accent,rounded corners=3pt,fill=soft,text=ink,align=center,minimum height=12mm,text width=34mm,font=\sffamily\small}, edge/.style={-{Stealth[length=2.3mm]},thick,draw=accent}, label/.style={font=\sffamily\scriptsize,text=ink,fill=white,inner sep=2pt}}
+\begin{document}
+\shorthandoff{"}
+\begin{tikzpicture}
+
+\node[box] (web) {Браузер\\HTML, CSS, JavaScript};
+\node[box,right=13mm of web] (handler) {handler\\HTTP, JSON, cookie};
+\node[box,right=13mm of handler] (service) {service\\правила и доступ};
+\node[box,below=17mm of service] (contract) {Repository / Unit\\интерфейсы service};
+\node[box,left=13mm of contract] (repo) {repository\\SQLite и транзакции};
+\node[box,left=13mm of repo] (db) {Файл SQLite\\данные и сессии};
+\node[box,above=15mm of handler,fill=white] (main) {cmd/tasks\\сборка зависимостей};
+\draw[edge] (web) -- node[label,above]{HTTP / JSON} (handler);
+\draw[edge] (handler) -- (service);
+\draw[edge] (service) -- (contract);
+\draw[edge,dashed] (repo) -- node[label,above]{реализует} (contract);
+\draw[edge] (repo) -- node[label,above]{SQL} (db);
+\draw[edge,dashed] (main) -- (handler);
+\draw[edge,dashed] (main.east) -| (service.north);
+\draw[edge,dashed] (main.west) -| ([xshift=-6mm]web.north west) -- ([xshift=-6mm,yshift=-6mm]db.south west) -| (repo.south);
+\node[font=\sffamily\scriptsize,align=left,below=10mm of repo,text width=128mm] {Сплошные стрелки: вызовы через границы слоёв. Пунктир: сборка зависимостей и реализация интерфейсов. Структуры model используются handler, service и repository.};
+\end{tikzpicture}
+\end{document}
